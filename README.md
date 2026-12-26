@@ -11,8 +11,8 @@ declared_stage: concept
 repo: "https://github.com/serbantica/agent-handoff-check"
 intent_owner: "Serban (demo); the technical owner of the flow at a real client"
 publish_check:
-  passed: false
-  date: ""
+  passed: true
+  date: "2026/12/26"
 ---
 
 # Agent handoff: is the data checked?

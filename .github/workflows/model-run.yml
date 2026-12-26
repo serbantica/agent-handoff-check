@@ -1,0 +1,54 @@
+name: real model run
+
+# Started by hand only. Sends every brief twice (simple request, skill) as one Message Batch, using the
+# ANTHROPIC_API_KEY repository secret, and pushes the record to a new branch for a pull request.
+# CI and the site build never call a model: they score the committed record.
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Model that checks the claims
+        type: choice
+        options: [claude-sonnet-5-6, claude-haiku-5-5]
+        default: claude-sonnet-5-6
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: model-run
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt "anthropic==2.25.0"
+      - name: Record the run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          test -n "$ANTHROPIC_API_KEY" || { echo "::error::Add the repository secret ANTHROPIC_API_KEY first."; exit 1; }
+          python3 scripts/record_run.py --model "$MODEL"
+      - name: Score it (no model call)
+        run: |
+          npm run -s test
+          npm run -s eval | tee eval.txt
+          { echo '```'; cat eval.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Push the record to a branch for review
+        env:
+          MODEL: ${{ inputs.model }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "model-run/${{ github.run_id }}"
+          git add runs results/eval.json
+          git commit -m "Record real model run ($MODEL, workflow run ${{ github.run_id }})"
+          git push origin "model-run/${{ github.run_id }}"

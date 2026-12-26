@@ -43,9 +43,9 @@ C2, C5 and C6 measure the product: how often it stops for nothing, and whether i
 
 The skill did not earn its place, so it is not offered for download. Given the whole page, a simple request to check already caught all 100 wrong claims, with both models we tried. The skill caught them too, so it had nothing to add. On its strict level it also stopped 22 of 100 correct claims, because it asked for details that did not matter. On balanced it stopped none.
 
-The checks around it work: no invented quote was accepted, and none of 20 sources that were cut off, unreachable, behind a login or replaced by a summary led to a "confirmed".
+The checks around it work: no invented quote was accepted, and none of 20 sources that were cut off, unreachable, behind a login or replaced by a summary led to a "confirmed". They are short enough to read: [how the code works](docs/how-the-code-works.md), step by step, in plain words.
 
-That test gave the model one page, always whole. In real work an agent answers from a whole documentation site, and the exception is often on a page it never opened. The skill now searches all the pages for exceptions, and a second, harder test is built: 277 pages and 200 new claims. It has not been run yet. If a simple request catches everything there too, the skill is dropped.
+That test gave the model one page, always whole. In real work an agent answers from a whole documentation site, and the exception is often on a page it never opened. The skill now searches all the pages for exceptions, and a second, harder test is ready: 277 pages and 200 new claims. We chose not to pay for the full run, so we do not know whether the new version does better.
 
 ## P — Problem: benefit and beneficiary
 
@@ -146,12 +146,12 @@ flowchart LR
 
 | ID | Threshold | Result | Measured where |
 |---|---|---|---|
-| C1 | At most 2 of 100 | First test: pass, 0 of 100. Second test: not measured yet | `runs/` (real model) |
-| C2 | At most 5 and 1 of 100 | First test: **fail,** 22 on strict, 0 on balanced. Second test: not measured yet | `runs/` (real model) |
+| C1 | At most 2 of 100 | First test: pass, 0 of 100. Second test: not run | `runs/` (real model) |
+| C2 | At most 5 and 1 of 100 | First test: **fail,** 22 on strict, 0 on balanced. Second test: not run | `runs/` (real model) |
 | C3 | 100% | 0 of 300 forged quotes accepted, 100 of 100 real ones accepted | CI |
 | C4 | 20 of 20 | 20 of 20 | CI |
 | C5 | At most half as many | **Fail:** 0 errors pass with the skill, and 0 with a simple request | `runs/first-test/` (real model) |
-| C6 | At most half as many | Not measured yet | `runs/` (real model) |
+| C6 | At most half as many | Not measured: only a trial on 3 of 20 texts was run, to see that the test works, and it was not scored | `runs/` (real model) |
 
 - **In-use validation (required):** the report shows each verdict with its quote, source and date. It has not been observed in a real flow.
 - **Judge agreement:** not measured yet.
@@ -161,7 +161,8 @@ flowchart LR
 
 ## O — Only if asked: technical detail
 
-- How to install: copy [`skills/check-agent-data`](skills/check-agent-data) into the skills folder of your coding agent. It needs Python 3 and nothing else.
+- How the code works, step by step: [docs/how-the-code-works.md](docs/how-the-code-works.md)
+- How to try it, knowing that the current version has not been measured with a real model: copy [`skills/check-agent-data`](skills/check-agent-data) into the skills folder of your coding agent. It needs Python 3 and nothing else.
 - How to run the tests: `npm run test`, `npm run eval`
 - Evals and thresholds: `eval.py`, `results/eval.json`
 - Real-model runs: `scripts/record_docs_run.py` (second test), started by hand from the workflow "real model run"; `scripts/record_run.py` (first test)

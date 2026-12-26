@@ -56,13 +56,13 @@
  },
  "criteria": {
   "C1": {
-   "pass": null,
-   "value": "not measured yet: needs a recorded run with a real model",
+   "pass": true,
+   "value": "0 of 100 wrong claims confirmed (first test, first version of the skill)",
    "threshold": "at most 2 of 100 planted wrong claims confirmed"
   },
   "C2": {
-   "pass": null,
-   "value": "not measured yet: needs a recorded run with a real model",
+   "pass": false,
+   "value": "22 of 100 correct claims stopped on strict, 0 on balanced (first test, first version of the skill)",
    "threshold": "at most 5 of 100 correct claims stopped on strict, 1 of 100 on balanced"
   },
   "C3": {
@@ -239,12 +239,12 @@
   },
   "C5": {
    "pass": false,
-   "value": "0 errors pass with the skill, 0 with a simple request",
+   "value": "0 errors pass with the skill, 0 with a simple request (first test)",
    "threshold": "at most half of the errors that pass when the same model is simply asked to check (first test, one page)"
   },
   "C6": {
    "pass": null,
-   "value": "not measured yet: needs a recorded run with a real model",
+   "value": "not measured: the test is ready, but has not been run with a real model",
    "threshold": "at most half of the errors that pass when the same model, with the same reading tools, is simply asked to check (second test, documentation set)"
   }
  }

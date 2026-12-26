@@ -172,7 +172,7 @@ def main():
     docs = {m: model_run(f"docs-{m}.json", docs_print, score_docs) for m in record_docs_run.PRICES}
     run = docs[MAIN_MODEL]
     kept, forged, held = sum(quotes["real"]), sum(quotes["forged"]), sum(c["ok"] for c in partial)
-    wait = "not measured yet: needs a recorded run with a real model"
+    wait = "not measured: the test is ready, but has not been run with a real model"
     c = {
         "C1": {"pass": None, "value": wait, "threshold": "at most 2 of 100 planted wrong claims confirmed"},
         "C2": {"pass": None, "value": wait, "threshold": "at most 5 of 100 correct claims stopped on strict, 1 of 100 on balanced"},
@@ -183,7 +183,10 @@ def main():
     }
     if first[MAIN_MODEL]:
         f = first[MAIN_MODEL]
-        c["C5"].update({"pass": f["plain_passed"] > 0 and f["wrong_confirmed"] * 2 <= f["plain_passed"], "value": f"{f['wrong_confirmed']} errors pass with the skill, {f['plain_passed']} with a simple request"})
+        # Until the second test is run, the only measurement of C1 and C2 is the first one, and it stays visible.
+        c["C1"].update({"pass": f["wrong_confirmed"] <= 2, "value": f"{f['wrong_confirmed']} of {f['wrong']} wrong claims confirmed (first test, first version of the skill)"})
+        c["C2"].update({"pass": f["stops"]["strict"] <= 5 and f["stops"]["balanced"] <= 1, "value": f"{f['stops']['strict']} of {f['correct']} correct claims stopped on strict, {f['stops']['balanced']} on balanced (first test, first version of the skill)"})
+        c["C5"].update({"pass": f["plain_passed"] > 0 and f["wrong_confirmed"] * 2 <= f["plain_passed"], "value": f"{f['wrong_confirmed']} errors pass with the skill, {f['plain_passed']} with a simple request (first test)"})
     if run:
         s, b = run["stops"]["strict"], run["stops"]["balanced"]
         c["C1"].update({"pass": run["wrong_confirmed"] <= 2, "value": f"{run['wrong_confirmed']} of {run['wrong']} wrong claims confirmed", "by_tier": run["missed_by_tier"]})

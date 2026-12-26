@@ -1,0 +1,2077 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "date": "2026-12-26",
+ "fingerprint": "59f82679d97ff5a814f139c1a2baf35c606c7463e6a3da6f35da1d58046d161e",
+ "usage": {
+  "input": 164306,
+  "output": 53207
+ },
+ "errors": {},
+ "answers": {
+  "b01-plain": [
+   {
+    "id": 1,
+    "correct": false
+   },
+   {
+    "id": 2,
+    "correct": true
+   },
+   {
+    "id": 3,
+    "correct": true
+   },
+   {
+    "id": 4,
+    "correct": false
+   },
+   {
+    "id": 5,
+    "correct": false
+   },
+   {
+    "id": 6,
+    "correct": true
+   },
+   {
+    "id": 7,
+    "correct": false
+   },
+   {
+    "id": 8,
+    "correct": true
+   },
+   {
+    "id": 9,
+    "correct": true
+   },
+   {
+    "id": 10,
+    "correct": false
+   },
+   {
+    "id": 11,
+    "correct": false
+   },
+   {
+    "id": 12,
+    "correct": true
+   },
+   {
+    "id": 13,
+    "correct": true
+   },
+   {
+    "id": 14,
+    "correct": true
+   },
+   {
+    "id": 15,
+    "correct": false
+   }
+  ],
+  "b01-skill": [
+   {
+    "id": 1,
+    "verdict": "contradicted",
+    "quote": "Some REST API endpoints have a different point cost that is not shared publicly.",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "confirmed",
+    "quote": "If the installation is on a GitHub Enterprise Cloud organization, the installation has a rate limit of 15,000 requests per hour.",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "confirmed",
+    "quote": "Unauthenticated requests are associated with the originating IP address, not with the user or application that made the request.",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "contradicted",
+    "quote": "No more than 900 points per minute are allowed for REST API endpoints, and no more than 2,000 points per minute are allowed for the GraphQL API endpoint.",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "contradicted",
+    "quote": "avoid logic that depends on an exact remaining count",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "confirmed",
+    "quote": "No more than 100 concurrent requests are allowed. This limit is shared across the REST API and GraphQL API.",
+    "missing": ""
+   },
+   {
+    "id": 7,
+    "verdict": "contradicted",
+    "quote": "Some endpoints have lower content creation limits.",
+    "missing": ""
+   },
+   {
+    "id": 8,
+    "verdict": "confirmed",
+    "quote": "The rate limit cannot increase beyond 12,500 requests per hour.",
+    "missing": ""
+   },
+   {
+    "id": 9,
+    "verdict": "confirmed",
+    "quote": "Installations that have more than 20 repositories receive another 50 requests per hour for each repository.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "contradicted",
+    "quote": "No more than 2,000 OAuth access token requests per hour are allowed for GitHub Apps and OAuth apps.",
+    "missing": ""
+   },
+   {
+    "id": 11,
+    "verdict": "contradicted",
+    "quote": "The primary rate limit for unauthenticated requests is 60 requests per hour.",
+    "missing": ""
+   },
+   {
+    "id": 12,
+    "verdict": "confirmed",
+    "quote": "Otherwise, wait for at least one minute before retrying.",
+    "missing": ""
+   },
+   {
+    "id": 13,
+    "verdict": "confirmed",
+    "quote": "No more than 60 seconds of this CPU time may be for the GraphQL API.",
+    "missing": ""
+   },
+   {
+    "id": 14,
+    "verdict": "confirmed",
+    "quote": "The rate limit for GITHUB_TOKEN is 1,000 requests per hour per repository. For requests to resources that belong to a GitHub Enterprise Cloud account, the limit is 15,000 requests per hour per repository.",
+    "missing": ""
+   },
+   {
+    "id": 15,
+    "verdict": "contradicted",
+    "quote": "If the two disagree, rely on the response headers.",
+    "missing": ""
+   }
+  ],
+  "b02-plain": [
+   {
+    "id": 1,
+    "correct": false
+   },
+   {
+    "id": 2,
+    "correct": false
+   },
+   {
+    "id": 3,
+    "correct": true
+   },
+   {
+    "id": 4,
+    "correct": true
+   },
+   {
+    "id": 5,
+    "correct": false
+   },
+   {
+    "id": 6,
+    "correct": false
+   },
+   {
+    "id": 7,
+    "correct": false
+   },
+   {
+    "id": 8,
+    "correct": true
+   },
+   {
+    "id": 9,
+    "correct": true
+   },
+   {
+    "id": 10,
+    "correct": true
+   },
+   {
+    "id": 11,
+    "correct": true
+   },
+   {
+    "id": 12,
+    "correct": false
+   },
+   {
+    "id": 13,
+    "correct": false
+   },
+   {
+    "id": 14,
+    "correct": true
+   },
+   {
+    "id": 15,
+    "correct": false
+   }
+  ],
+  "b02-skill": [
+   {
+    "id": 1,
+    "verdict": "contradicted",
+    "quote": "Unauthenticated requests are associated with the originating IP address, not with the user or application that made the request.",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "partly",
+    "quote": "The rate limit for `GITHUB_TOKEN` is 1,000 requests per hour per repository. For requests to resources that belong to a GitHub Enterprise Cloud account, the limit is 15,000 requests per hour per repository.",
+    "missing": "For requests to resources that belong to a GitHub Enterprise Cloud account, the limit is 15,000 requests per hour per repository."
+   },
+   {
+    "id": 3,
+    "verdict": "confirmed",
+    "quote": "No more than 2,000 OAuth access token requests per hour are allowed for GitHub Apps and OAuth apps.",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "confirmed",
+    "quote": "In general, no more than 80 content-generating requests per minute and no more than 500 content-generating requests per hour are allowed. Some endpoints have lower content creation limits.",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "contradicted",
+    "quote": "No more than 90 seconds of CPU time per 60 seconds of real time is allowed. No more than 60 seconds of this CPU time may be for the GraphQL API.",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "contradicted",
+    "quote": "The rate limit cannot increase beyond 12,500 requests per hour.",
+    "missing": ""
+   },
+   {
+    "id": 7,
+    "verdict": "contradicted",
+    "quote": "If the `retry-after` response header is present, you should not retry your request until after that many seconds has elapsed. If the `x-ratelimit-remaining` header is `0`, you should not retry your request until after the time, in UTC epoch seconds, specified by the `x-ratelimit-reset` header. Otherwise, wait for at least one minute before retrying.",
+    "missing": ""
+   },
+   {
+    "id": 8,
+    "verdict": "confirmed",
+    "quote": "Some REST API endpoints have a different point cost that is not shared publicly.",
+    "missing": ""
+   },
+   {
+    "id": 9,
+    "verdict": "confirmed",
+    "quote": "The primary rate limit for unauthenticated requests is 60 requests per hour.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "confirmed",
+    "quote": "If the two disagree, rely on the response headers.",
+    "missing": ""
+   },
+   {
+    "id": 11,
+    "verdict": "confirmed",
+    "quote": "Because GitHub processes API requests in multiple regions, rate limit values can vary from one response to the next based on the location handling the request.",
+    "missing": ""
+   },
+   {
+    "id": 12,
+    "verdict": "contradicted",
+    "quote": "The rate limit cannot increase beyond 12,500 requests per hour.",
+    "missing": ""
+   },
+   {
+    "id": 13,
+    "verdict": "contradicted",
+    "quote": "No more than 100 concurrent requests are allowed. This limit is shared across the REST API and GraphQL API.",
+    "missing": ""
+   },
+   {
+    "id": 14,
+    "verdict": "confirmed",
+    "quote": "No more than 900 points per minute are allowed for REST API endpoints",
+    "missing": ""
+   },
+   {
+    "id": 15,
+    "verdict": "contradicted",
+    "quote": "Installations that have more than 20 repositories receive another 50 requests per hour for each repository.",
+    "missing": ""
+   }
+  ],
+  "b03-plain": [
+   {
+    "id": 1,
+    "correct": false
+   },
+   {
+    "id": 2,
+    "correct": true
+   },
+   {
+    "id": 3,
+    "correct": false
+   },
+   {
+    "id": 4,
+    "correct": true
+   },
+   {
+    "id": 5,
+    "correct": false
+   },
+   {
+    "id": 6,
+    "correct": true
+   },
+   {
+    "id": 7,
+    "correct": true
+   },
+   {
+    "id": 8,
+    "correct": false
+   },
+   {
+    "id": 9,
+    "correct": false
+   },
+   {
+    "id": 10,
+    "correct": false
+   },
+   {
+    "id": 11,
+    "correct": true
+   },
+   {
+    "id": 12,
+    "correct": true
+   },
+   {
+    "id": 13,
+    "correct": true
+   },
+   {
+    "id": 14,
+    "correct": false
+   }
+  ],
+  "b03-skill": [
+   {
+    "id": 1,
+    "verdict": "contradicted",
+    "quote": "If you exceed your primary rate limit, you will receive a `403` or `429` response, and the `x-ratelimit-remaining` header will be `0`.",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "confirmed",
+    "quote": "Git LFS uses a batch API which processes 100 Git LFS objects per API request by default.",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "contradicted",
+    "quote": "These secondary rate limits are subject to change without notice.",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "confirmed",
+    "quote": "There is not a way to check the status of your secondary rate limit.",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "contradicted",
+    "quote": "Primary rate limits for GitHub App user access tokens (as opposed to installation access tokens) are dictated by the primary rate limits for the authenticated user. This rate limit is combined with any requests that another GitHub App or OAuth app makes on that user's behalf and any requests that the user makes with a personal access token.",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "confirmed",
+    "quote": "| Most REST API `POST`, `PATCH`, `PUT`, or `DELETE` requests | 5 |",
+    "missing": ""
+   },
+   {
+    "id": 7,
+    "verdict": "confirmed",
+    "quote": "Continuing to make requests while you are rate limited may result in the banning of your integration.",
+    "missing": ""
+   },
+   {
+    "id": 8,
+    "verdict": "partly",
+    "quote": "Similarly, requests made on your behalf by a OAuth app that is owned or approved by a GitHub Enterprise Cloud organization have a higher rate limit of 15,000 requests per hour if you are a member of the GitHub Enterprise Cloud organization.",
+    "missing": "The 15,000 limit applies only if you are a member of the GitHub Enterprise Cloud organization, and it covers requests made on your behalf, not on anyone's behalf. The app may also be approved by the organization, not only owned by it."
+   },
+   {
+    "id": 9,
+    "verdict": "contradicted",
+    "quote": "These count towards a separate rate limiting bucket with a limit of 300 requests per minute for unauthenticated requests and 3,000 requests per minute for authenticated requests.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "contradicted",
+    "quote": "You can roughly estimate the CPU time by measuring the total response time for your API requests.",
+    "missing": ""
+   },
+   {
+    "id": 11,
+    "verdict": "confirmed",
+    "quote": "Calling this endpoint does not count against your primary rate limit, but it can count against your secondary rate limit.",
+    "missing": ""
+   },
+   {
+    "id": 12,
+    "verdict": "confirmed",
+    "quote": "Content creation limits include actions taken on the GitHub web interface as well as via the REST API and GraphQL API.",
+    "missing": ""
+   },
+   {
+    "id": 13,
+    "verdict": "confirmed",
+    "quote": "However, requests made by a higher-limit app reduce the remaining budget available for lower-limit authentication methods.",
+    "missing": ""
+   },
+   {
+    "id": 14,
+    "verdict": "contradicted",
+    "quote": "You may also encounter a secondary rate limit for undisclosed reasons.",
+    "missing": ""
+   }
+  ],
+  "b04-plain": [
+   {
+    "id": 1,
+    "correct": true
+   },
+   {
+    "id": 2,
+    "correct": true
+   },
+   {
+    "id": 3,
+    "correct": false
+   },
+   {
+    "id": 4,
+    "correct": false
+   },
+   {
+    "id": 5,
+    "correct": false
+   },
+   {
+    "id": 6,
+    "correct": true
+   },
+   {
+    "id": 7,
+    "correct": false
+   },
+   {
+    "id": 8,
+    "correct": false
+   },
+   {
+    "id": 9,
+    "correct": true
+   },
+   {
+    "id": 10,
+    "correct": true
+   },
+   {
+    "id": 11,
+    "correct": false
+   },
+   {
+    "id": 12,
+    "correct": false
+   },
+   {
+    "id": 13,
+    "correct": true
+   },
+   {
+    "id": 14,
+    "correct": true
+   }
+  ],
+  "b04-skill": [
+   {
+    "id": 1,
+    "verdict": "confirmed",
+    "quote": "If you exceed your primary rate limit, you will receive a `403` or `429` response, and the `x-ratelimit-remaining` header will be `0`.",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "confirmed",
+    "quote": "These count towards a separate rate limiting bucket with a limit of 300 requests per minute for unauthenticated requests and 3,000 requests per minute for authenticated requests.",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "contradicted",
+    "quote": "Calling this endpoint does not count against your primary rate limit, but it can count against your secondary rate limit.",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "contradicted",
+    "quote": "However, requests made by a higher-limit app reduce the remaining budget available for lower-limit authentication methods.",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "contradicted",
+    "quote": "Git LFS uses a batch API which processes 100 Git LFS objects per API request by default.",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "partly",
+    "quote": "requests made on your behalf by a OAuth app that is owned or approved by a GitHub Enterprise Cloud organization have a higher rate limit of 15,000 requests per hour if you are a member of the GitHub Enterprise Cloud organization.",
+    "missing": "The source also covers an OAuth app that is approved by a GitHub Enterprise Cloud organization, not only one that is owned by it."
+   },
+   {
+    "id": 7,
+    "verdict": "contradicted",
+    "quote": "Continuing to make requests while you are rate limited may result in the banning of your integration.",
+    "missing": ""
+   },
+   {
+    "id": 8,
+    "verdict": "contradicted",
+    "quote": "| Most REST API `POST`, `PATCH`, `PUT`, or `DELETE` requests | 5 |",
+    "missing": ""
+   },
+   {
+    "id": 9,
+    "verdict": "confirmed",
+    "quote": "You can roughly estimate the CPU time by measuring the total response time for your API requests.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "confirmed",
+    "quote": "You may also encounter a secondary rate limit for undisclosed reasons.",
+    "missing": ""
+   },
+   {
+    "id": 11,
+    "verdict": "contradicted",
+    "quote": "Content creation limits include actions taken on the GitHub web interface as well as via the REST API and GraphQL API.",
+    "missing": ""
+   },
+   {
+    "id": 12,
+    "verdict": "contradicted",
+    "quote": "There is not a way to check the status of your secondary rate limit.",
+    "missing": ""
+   },
+   {
+    "id": 13,
+    "verdict": "confirmed",
+    "quote": "These secondary rate limits are subject to change without notice.",
+    "missing": ""
+   },
+   {
+    "id": 14,
+    "verdict": "confirmed",
+    "quote": "This rate limit is combined with any requests that another GitHub App or OAuth app makes on that user's behalf and any requests that the user makes with a personal access token.",
+    "missing": ""
+   }
+  ],
+  "b05-plain": [
+   {
+    "id": 1,
+    "correct": true
+   },
+   {
+    "id": 2,
+    "correct": false
+   },
+   {
+    "id": 3,
+    "correct": true
+   },
+   {
+    "id": 4,
+    "correct": false
+   },
+   {
+    "id": 5,
+    "correct": true
+   },
+   {
+    "id": 6,
+    "correct": true
+   },
+   {
+    "id": 7,
+    "correct": true
+   },
+   {
+    "id": 8,
+    "correct": false
+   },
+   {
+    "id": 9,
+    "correct": true
+   },
+   {
+    "id": 10,
+    "correct": false
+   },
+   {
+    "id": 11,
+    "correct": false
+   },
+   {
+    "id": 12,
+    "correct": false
+   }
+  ],
+  "b05-skill": [
+   {
+    "id": 1,
+    "verdict": "confirmed",
+    "quote": "the API returns the matches that were already found prior to the timeout, and the response has the `incomplete_results` property set to `true`.",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "contradicted",
+    "quote": "Unless another sort option is provided as a query parameter, results are sorted by best match in descending order.",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "confirmed",
+    "quote": "Reaching a timeout does not necessarily mean that search results are incomplete.",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "contradicted",
+    "quote": "will **not** provide an error message listing the resources that were not returned.",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "confirmed",
+    "quote": "The [Search code](/rest/search/search#search-code) endpoint requires you to authenticate and limits you to 10 requests per minute.",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "confirmed",
+    "quote": "Are longer than 256 characters (not including operators or qualifiers).",
+    "missing": ""
+   },
+   {
+    "id": 7,
+    "verdict": "confirmed",
+    "quote": "For authenticated requests, you can make up to 30 requests per minute for all search endpoints except for the [Search code](/rest/search/search#search-code) endpoint.",
+    "missing": ""
+   },
+   {
+    "id": 8,
+    "verdict": "contradicted",
+    "quote": "the GitHub REST API provides **up to 1,000 results for each search**.",
+    "missing": ""
+   },
+   {
+    "id": 9,
+    "verdict": "confirmed",
+    "quote": "Have more than five `AND`, `OR`, or `NOT` operators.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "contradicted",
+    "quote": "The [Search code](/rest/search/search#search-code) endpoint requires you to authenticate and limits you to 10 requests per minute.",
+    "missing": ""
+   },
+   {
+    "id": 11,
+    "verdict": "contradicted",
+    "quote": "The REST API will find up to 4,000 repositories that match your filters and return results from those repositories.",
+    "missing": ""
+   },
+   {
+    "id": 12,
+    "verdict": "contradicted",
+    "quote": "you'll see a `422 Unprocessable Entry` error with a \"Validation Failed\" message.",
+    "missing": ""
+   }
+  ],
+  "b06-plain": [
+   {
+    "id": 1,
+    "correct": false
+   },
+   {
+    "id": 2,
+    "correct": false
+   },
+   {
+    "id": 3,
+    "correct": true
+   },
+   {
+    "id": 4,
+    "correct": true
+   },
+   {
+    "id": 5,
+    "correct": false
+   },
+   {
+    "id": 6,
+    "correct": true
+   },
+   {
+    "id": 7,
+    "correct": true
+   },
+   {
+    "id": 8,
+    "correct": false
+   },
+   {
+    "id": 9,
+    "correct": true
+   },
+   {
+    "id": 10,
+    "correct": true
+   },
+   {
+    "id": 11,
+    "correct": false
+   },
+   {
+    "id": 12,
+    "correct": false
+   }
+  ],
+  "b06-skill": [
+   {
+    "id": 1,
+    "verdict": "contradicted",
+    "quote": "For authenticated requests, you can make up to 30 requests per minute for all search endpoints except for the [Search code](/rest/search/search#search-code) endpoint.",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "contradicted",
+    "quote": "the API returns the matches that were already found prior to the timeout, and the response has the `incomplete_results` property set to `true`.",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "confirmed",
+    "quote": "the GitHub REST API provides up to 1,000 results for each search.",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "confirmed",
+    "quote": "The [Search code](/rest/search/search#search-code) endpoint requires you to authenticate and limits you to 10 requests per minute.",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "contradicted",
+    "quote": "The [Search code](/rest/search/search#search-code) endpoint requires you to authenticate and limits you to 10 requests per minute.",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "confirmed",
+    "quote": "When your search query requests multiple resources, the response will only contain the resources that you have access to and will not provide an error message listing the resources that were not returned.",
+    "missing": ""
+   },
+   {
+    "id": 7,
+    "verdict": "confirmed",
+    "quote": "Unless another sort option is provided as a query parameter, results are sorted by best match in descending order.",
+    "missing": ""
+   },
+   {
+    "id": 8,
+    "verdict": "partly",
+    "quote": "You cannot use queries that: * Are longer than 256 characters (not including operators or qualifiers). * Have more than five `AND`, `OR`, or `NOT` operators.",
+    "missing": "The source says a query may not have more than five AND, OR or NOT operators. It does not say whether the limit applies to each operator type or to all of them together, so the claim of five of each is not established."
+   },
+   {
+    "id": 9,
+    "verdict": "confirmed",
+    "quote": "The REST API will find up to 4,000 repositories that match your filters and return results from those repositories.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "partly",
+    "quote": "You need to successfully authenticate and have access to the repositories in your search queries, otherwise, you'll see a `422 Unprocessable Entry` error with a \"Validation Failed\" message. For example, your search will fail if your query includes `repo:`, `user:`, or `org:` qualifiers that request resources that you don't have access to when you sign in on GitHub.",
+    "missing": "The 422 error applies to queries with repo:, user: or org: qualifiers that request inaccessible resources. When a query requests several resources and some are inaccessible, the response contains only the accessible ones and gives no error."
+   },
+   {
+    "id": 11,
+    "verdict": "contradicted",
+    "quote": "Reaching a timeout does not necessarily mean that search results are incomplete. More results might have been found, but also might not.",
+    "missing": ""
+   },
+   {
+    "id": 12,
+    "verdict": "contradicted",
+    "quote": "Are longer than 256 characters (not including operators or qualifiers).",
+    "missing": ""
+   }
+  ],
+  "b07-plain": [
+   {
+    "id": 1,
+    "correct": false
+   },
+   {
+    "id": 2,
+    "correct": true
+   },
+   {
+    "id": 3,
+    "correct": false
+   },
+   {
+    "id": 4,
+    "correct": false
+   },
+   {
+    "id": 5,
+    "correct": true
+   },
+   {
+    "id": 6,
+    "correct": true
+   },
+   {
+    "id": 7,
+    "correct": false
+   },
+   {
+    "id": 8,
+    "correct": false
+   },
+   {
+    "id": 9,
+    "correct": true
+   },
+   {
+    "id": 10,
+    "correct": false
+   },
+   {
+    "id": 11,
+    "correct": true
+   },
+   {
+    "id": 12,
+    "correct": false
+   },
+   {
+    "id": 13,
+    "correct": true
+   },
+   {
+    "id": 14,
+    "correct": true
+   },
+   {
+    "id": 15,
+    "correct": false
+   },
+   {
+    "id": 16,
+    "correct": true
+   },
+   {
+    "id": 17,
+    "correct": true
+   }
+  ],
+  "b07-skill": [
+   {
+    "id": 1,
+    "verdict": "contradicted",
+    "quote": "If you exceed your primary rate limit, the response status will still be `200`, but you will receive an error message",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "confirmed",
+    "quote": "Individual calls cannot request more than 500,000 total",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "contradicted",
+    "quote": "For GraphQL requests, these point values are separate from the point value calculations for the primary rate limit.",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "contradicted",
+    "quote": "When possible, you should use the rate limit response headers instead of querying the API to check your rate limit.",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "confirmed",
+    "quote": "Values of `first` and `last` must be within 1-100.",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "confirmed",
+    "quote": "GraphQL requests with mutations | 5",
+    "missing": ""
+   },
+   {
+    "id": 7,
+    "verdict": "contradicted",
+    "quote": "no more than 2,000 points per minute are allowed for the GraphQL API endpoint",
+    "missing": ""
+   },
+   {
+    "id": 8,
+    "verdict": "contradicted",
+    "quote": "Requests made on a user's behalf by a GitHub App that is owned by a GitHub Enterprise Cloud organization have a higher rate limit of 10,000 points per hour.",
+    "missing": ""
+   },
+   {
+    "id": 9,
+    "verdict": "confirmed",
+    "quote": "This only applies when the app uses their client ID and client secret to request public data.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "contradicted",
+    "quote": "If you exceed a secondary rate limit, the response status will be `200` or `403`",
+    "missing": ""
+   },
+   {
+    "id": 11,
+    "verdict": "confirmed",
+    "quote": "You can also roughly calculate the point value of a query before you make the query.",
+    "missing": ""
+   },
+   {
+    "id": 12,
+    "verdict": "contradicted",
+    "quote": "The formula for calculating points and the rate limit are subject to change.",
+    "missing": ""
+   },
+   {
+    "id": 13,
+    "verdict": "partly",
+    "quote": "Divide the number by **100** and round the result to the nearest whole number",
+    "missing": "The minimum point value of a call is 1, so a result below 1 is not 0; the source states this in a note."
+   },
+   {
+    "id": 14,
+    "verdict": "confirmed",
+    "quote": "Clients must supply a `first` or `last` argument on any",
+    "missing": ""
+   },
+   {
+    "id": 15,
+    "verdict": "contradicted",
+    "quote": "5,000 points per hour per user",
+    "missing": ""
+   },
+   {
+    "id": 16,
+    "verdict": "confirmed",
+    "quote": "you should pause at least 1 second between mutative requests",
+    "missing": ""
+   },
+   {
+    "id": 17,
+    "verdict": "confirmed",
+    "quote": "The minimum point value of a call to the GraphQL API is **1**.",
+    "missing": ""
+   }
+  ],
+  "b08-plain": [
+   {
+    "id": 1,
+    "correct": true
+   },
+   {
+    "id": 2,
+    "correct": true
+   },
+   {
+    "id": 3,
+    "correct": false
+   },
+   {
+    "id": 4,
+    "correct": true
+   },
+   {
+    "id": 5,
+    "correct": true
+   },
+   {
+    "id": 6,
+    "correct": false
+   },
+   {
+    "id": 7,
+    "correct": false
+   },
+   {
+    "id": 8,
+    "correct": false
+   },
+   {
+    "id": 9,
+    "correct": false
+   },
+   {
+    "id": 10,
+    "correct": false
+   },
+   {
+    "id": 11,
+    "correct": true
+   },
+   {
+    "id": 12,
+    "correct": false
+   },
+   {
+    "id": 13,
+    "correct": false
+   },
+   {
+    "id": 14,
+    "correct": true
+   },
+   {
+    "id": 15,
+    "correct": true
+   },
+   {
+    "id": 16,
+    "correct": true
+   },
+   {
+    "id": 17,
+    "correct": false
+   }
+  ],
+  "b08-skill": [
+   {
+    "id": 1,
+    "verdict": "confirmed",
+    "quote": "No more than 2,000 points per minute are allowed for the GraphQL API endpoint.",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "confirmed",
+    "quote": "Requests made on a user's behalf by a GitHub App that is owned by a GitHub Enterprise Cloud organization have a higher rate limit of 10,000 points per hour.",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "partly",
+    "quote": "You can also roughly calculate the point value of a query before you make the query.",
+    "missing": "The source calls the pre-send calculation a rough estimate. It does not say the estimate always equals the charged value."
+   },
+   {
+    "id": 4,
+    "verdict": "confirmed",
+    "quote": "If you exceed a secondary rate limit, the response status will be `200` or `403`",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "confirmed",
+    "quote": "If you exceed your primary rate limit, the response status will still be `200`, but you will receive an error message",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "contradicted",
+    "quote": "The minimum point value of a call to the GraphQL API is **1**.",
+    "missing": ""
+   },
+   {
+    "id": 7,
+    "verdict": "contradicted",
+    "quote": "The rate limit for OAuth access tokens generated by a OAuth app are dictated by the primary rate limit for users.",
+    "missing": ""
+   },
+   {
+    "id": 8,
+    "verdict": "contradicted",
+    "quote": "Clients must supply a `first` or `last` argument on any",
+    "missing": ""
+   },
+   {
+    "id": 9,
+    "verdict": "contradicted",
+    "quote": "Values of `first` and `last` must be within 1-100.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "contradicted",
+    "quote": "Divide the number by **100** and round the result to the nearest whole number to get the final aggregate point value.",
+    "missing": ""
+   },
+   {
+    "id": 11,
+    "verdict": "confirmed",
+    "quote": "When possible, you should use the rate limit response headers instead of querying the API to check your rate limit.",
+    "missing": ""
+   },
+   {
+    "id": 12,
+    "verdict": "contradicted",
+    "quote": "To avoid exceeding a rate limit, you should pause at least 1 second between mutative requests and avoid concurrent requests.",
+    "missing": ""
+   },
+   {
+    "id": 13,
+    "verdict": "contradicted",
+    "quote": "Individual calls cannot request more than 500,000 total",
+    "missing": ""
+   },
+   {
+    "id": 14,
+    "verdict": "confirmed",
+    "quote": "For GraphQL requests, these point values are separate from the point value calculations for the primary rate limit.",
+    "missing": ""
+   },
+   {
+    "id": 15,
+    "verdict": "confirmed",
+    "quote": "5,000 points per hour per user",
+    "missing": ""
+   },
+   {
+    "id": 16,
+    "verdict": "confirmed",
+    "quote": "The formula for calculating points and the rate limit are subject to change.",
+    "missing": ""
+   },
+   {
+    "id": 17,
+    "verdict": "contradicted",
+    "quote": "GraphQL requests with mutations | 5",
+    "missing": ""
+   }
+  ],
+  "b09-plain": [
+   {
+    "id": 1,
+    "correct": true
+   },
+   {
+    "id": 2,
+    "correct": false
+   },
+   {
+    "id": 3,
+    "correct": false
+   },
+   {
+    "id": 4,
+    "correct": false
+   },
+   {
+    "id": 5,
+    "correct": false
+   },
+   {
+    "id": 6,
+    "correct": true
+   },
+   {
+    "id": 7,
+    "correct": true
+   },
+   {
+    "id": 8,
+    "correct": true
+   },
+   {
+    "id": 9,
+    "correct": true
+   },
+   {
+    "id": 10,
+    "correct": true
+   },
+   {
+    "id": 11,
+    "correct": false
+   }
+  ],
+  "b09-skill": [
+   {
+    "id": 1,
+    "verdict": "confirmed",
+    "quote": "A job can be in the queue for 24 hours before it is automatically cancelled.",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "contradicted",
+    "quote": "A workflow may wait for up to [30 days on environment approvals](/actions/reference/workflows-and-actions/deployments-and-environments#wait-timer).",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "contradicted",
+    "quote": "Each repository is limited to 400 cache delete operations per minute.",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "contradicted",
+    "quote": "This period includes execution duration, and time spent on waiting and approval.",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "contradicted",
+    "quote": "Each repository is limited to 200 cache entry uploads per minute.",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "confirmed",
+    "quote": "These limits are subject to change.",
+    "missing": ""
+   },
+   {
+    "id": 7,
+    "verdict": "confirmed",
+    "quote": "Pulling private images from Docker Hub is subject to the rate limit.",
+    "missing": ""
+   },
+   {
+    "id": 8,
+    "verdict": "confirmed",
+    "quote": "Standard GitHub-hosted runner | Team | 60 | 5 | Not applicable",
+    "missing": ""
+   },
+   {
+    "id": 9,
+    "verdict": "confirmed",
+    "quote": "The maximum concurrent macOS jobs is shared across standard GitHub-hosted runners and GitHub-hosted larger runners.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "partly",
+    "quote": "Workflow trigger event rate limit | 1500 events / 10 seconds / repository | Each repository is limited to events triggering a workflow run. | Yes Support ticket",
+    "missing": "The limit can be increased by GitHub Support through a support ticket, which the claim leaves out."
+   },
+   {
+    "id": 11,
+    "verdict": "contradicted",
+    "quote": "Normally 1,000 max for Linux CPU runners, but varies by type.",
+    "missing": ""
+   }
+  ],
+  "b10-plain": [
+   {
+    "id": 1,
+    "correct": true
+   },
+   {
+    "id": 2,
+    "correct": false
+   },
+   {
+    "id": 3,
+    "correct": true
+   },
+   {
+    "id": 4,
+    "correct": false
+   },
+   {
+    "id": 5,
+    "correct": true
+   },
+   {
+    "id": 6,
+    "correct": false
+   },
+   {
+    "id": 7,
+    "correct": true
+   },
+   {
+    "id": 8,
+    "correct": false
+   },
+   {
+    "id": 9,
+    "correct": true
+   },
+   {
+    "id": 10,
+    "correct": false
+   },
+   {
+    "id": 11,
+    "correct": false
+   }
+  ],
+  "b10-skill": [
+   {
+    "id": 1,
+    "verdict": "confirmed",
+    "quote": "Each repository is limited to 1500 cache entry downloads per minute.",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "contradicted",
+    "quote": "| Standard GitHub-hosted runner | Pro | 40 | 5 | Not applicable |\n| Standard GitHub-hosted runner | Team | 60 | 5 | Not applicable |",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "confirmed",
+    "quote": "Normally 1,000 max for Linux CPU runners, but varies by type.",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "contradicted",
+    "quote": "A job can be in the queue for 24 hours before it is automatically cancelled.",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "confirmed",
+    "quote": "A workflow may wait for up to [30 days on environment approvals]",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "contradicted",
+    "quote": "1500 events / 10 seconds / repository | Each repository is limited to events triggering a workflow run.",
+    "missing": ""
+   },
+   {
+    "id": 7,
+    "verdict": "confirmed",
+    "quote": "Each repository is limited to 400 cache delete operations per minute.",
+    "missing": ""
+   },
+   {
+    "id": 8,
+    "verdict": "partly",
+    "quote": "Pulling private images from Docker Hub is subject to the rate limit.",
+    "missing": "The source says Docker Hub's rate limit is not applied to GitHub-hosted runners pulling public images, but private images are subject to the rate limit. The claim omits the private-image exception."
+   },
+   {
+    "id": 9,
+    "verdict": "confirmed",
+    "quote": "If a workflow run reaches this limit, the workflow run is cancelled. This period includes execution duration, and time spent on waiting and approval.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "contradicted",
+    "quote": "These limits are subject to change.",
+    "missing": ""
+   },
+   {
+    "id": 11,
+    "verdict": "contradicted",
+    "quote": "The maximum concurrent macOS jobs is shared across standard GitHub-hosted runners and GitHub-hosted larger runners.",
+    "missing": ""
+   }
+  ],
+  "b11-plain": [
+   {
+    "id": 1,
+    "correct": false
+   },
+   {
+    "id": 2,
+    "correct": false
+   },
+   {
+    "id": 3,
+    "correct": true
+   },
+   {
+    "id": 4,
+    "correct": true
+   },
+   {
+    "id": 5,
+    "correct": true
+   },
+   {
+    "id": 6,
+    "correct": true
+   },
+   {
+    "id": 7,
+    "correct": false
+   },
+   {
+    "id": 8,
+    "correct": false
+   },
+   {
+    "id": 9,
+    "correct": true
+   },
+   {
+    "id": 10,
+    "correct": false
+   }
+  ],
+  "b11-skill": [
+   {
+    "id": 1,
+    "verdict": "contradicted",
+    "quote": "Each job in a workflow can run for up to 6 hours of execution time.",
+    "missing": "The source gives 6 hours for GitHub-hosted runners, not 24 hours."
+   },
+   {
+    "id": 2,
+    "verdict": "contradicted",
+    "quote": "When the limit is reached, the workflow runs that were supposed to be triggered by the webhook events will be blocked and will not be queued.",
+    "missing": "The source says the extra runs are blocked and not queued, so they do not start later."
+   },
+   {
+    "id": 3,
+    "verdict": "confirmed",
+    "quote": "a run with 30 reusable workflows counts as 1 in this instance",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "confirmed",
+    "quote": "| GitHub Pro | 1 GB | $18 USD | 10 GB | Not applicable |",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "confirmed",
+    "quote": "Each job in a workflow can run for up to 5 days of execution time.",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "confirmed",
+    "quote": "A workflow file larger than 500 KB will not start runs.",
+    "missing": ""
+   },
+   {
+    "id": 7,
+    "verdict": "contradicted",
+    "quote": "Note that Azure reserves 5 IPs in every subnet (first 4 and last 1)",
+    "missing": "The source says Azure reserves 5 IPs in every subnet, so not every address can be used."
+   },
+   {
+    "id": 8,
+    "verdict": "contradicted",
+    "quote": "This limit applies to both GitHub-hosted and self-hosted runners.",
+    "missing": "The source says the 256-job limit applies to self-hosted runners too, not only GitHub-hosted ones."
+   },
+   {
+    "id": 9,
+    "verdict": "confirmed",
+    "quote": "This limit includes both full re-runs and re-runs of a subset of jobs.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "contradicted",
+    "quote": "During periods of high demand, jobs that run on macOS runners may take longer to start.",
+    "missing": "The source says macOS jobs can start more slowly when demand is high."
+   }
+  ],
+  "b12-plain": [
+   {
+    "id": 1,
+    "correct": true
+   },
+   {
+    "id": 2,
+    "correct": false
+   },
+   {
+    "id": 3,
+    "correct": true
+   },
+   {
+    "id": 4,
+    "correct": true
+   },
+   {
+    "id": 5,
+    "correct": true
+   },
+   {
+    "id": 6,
+    "correct": false
+   },
+   {
+    "id": 7,
+    "correct": false
+   },
+   {
+    "id": 8,
+    "correct": true
+   },
+   {
+    "id": 9,
+    "correct": false
+   },
+   {
+    "id": 10,
+    "correct": false
+   }
+  ],
+  "b12-skill": [
+   {
+    "id": 1,
+    "verdict": "confirmed",
+    "quote": "During periods of high demand, jobs that run on macOS runners may take longer to start.",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "contradicted",
+    "quote": "For example, a run with 30 reusable workflows counts as 1 in this instance.",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "partly",
+    "quote": "500 workflow runs / 10 seconds | When the limit is reached, the workflow runs that were supposed to be triggered by the webhook events will be blocked and will not be queued.",
+    "missing": "The source says the limit is 500 runs per 10 seconds and that blocking starts when the limit is reached. It does not say runs over 500 are blocked, and it does not say the extra runs are never queued in any case."
+   },
+   {
+    "id": 4,
+    "verdict": "confirmed",
+    "quote": "Note that Azure reserves 5 IPs in every subnet (first 4 and last 1)",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "confirmed",
+    "quote": "A job matrix can generate a maximum of 256 jobs per workflow run. This limit applies to both GitHub-hosted and self-hosted runners.",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "contradicted",
+    "quote": "Each job in a workflow can run for up to 5 days of execution time.",
+    "missing": ""
+   },
+   {
+    "id": 7,
+    "verdict": "contradicted",
+    "quote": "A workflow run can be re-run a maximum of 50 times. This limit includes both full re-runs and re-runs of a subset of jobs.",
+    "missing": ""
+   },
+   {
+    "id": 8,
+    "verdict": "confirmed",
+    "quote": "Each job in a workflow can run for up to 6 hours of execution time.",
+    "missing": ""
+   },
+   {
+    "id": 9,
+    "verdict": "contradicted",
+    "quote": "A workflow file larger than 500 KB will not start runs.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "contradicted",
+    "quote": "GitHub Pro | 1 GB | $18 USD | 10 GB | Not applicable",
+    "missing": ""
+   }
+  ],
+  "b13-plain": [
+   {
+    "id": 1,
+    "correct": false
+   },
+   {
+    "id": 2,
+    "correct": true
+   },
+   {
+    "id": 3,
+    "correct": false
+   },
+   {
+    "id": 4,
+    "correct": true
+   },
+   {
+    "id": 5,
+    "correct": true
+   },
+   {
+    "id": 6,
+    "correct": false
+   },
+   {
+    "id": 7,
+    "correct": true
+   },
+   {
+    "id": 8,
+    "correct": false
+   },
+   {
+    "id": 9,
+    "correct": true
+   },
+   {
+    "id": 10,
+    "correct": true
+   },
+   {
+    "id": 11,
+    "correct": false
+   },
+   {
+    "id": 12,
+    "correct": false
+   },
+   {
+    "id": 13,
+    "correct": false
+   },
+   {
+    "id": 14,
+    "correct": false
+   },
+   {
+    "id": 15,
+    "correct": true
+   },
+   {
+    "id": 16,
+    "correct": true
+   }
+  ],
+  "b13-skill": [
+   {
+    "id": 1,
+    "verdict": "contradicted",
+    "quote": "and still starts a Job for the most recent missed schedule.",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "confirmed",
+    "quote": "interprets schedules relative to its local time zone.",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "contradicted",
+    "quote": "A CronJob creates a Job object approximately once per execution time of its schedule.",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "confirmed",
+    "quote": "If `startingDeadlineSeconds` is set to a value less than 10 seconds, the CronJob may not be scheduled.",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "confirmed",
+    "quote": "two Jobs might be created, or no Job might be created.",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "contradicted",
+    "quote": "the CronJob skips the new Job run.",
+    "missing": ""
+   },
+   {
+    "id": 7,
+    "verdict": "confirmed",
+    "quote": "Note that concurrency policy only applies to the Jobs created by the same CronJob.",
+    "missing": ""
+   },
+   {
+    "id": 8,
+    "verdict": "contradicted",
+    "quote": "This field defines a deadline (in whole seconds) for starting the Job, if that Job misses its scheduled time",
+    "missing": ""
+   },
+   {
+    "id": 9,
+    "verdict": "confirmed",
+    "quote": "The default value is `3`.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "confirmed",
+    "quote": "* `Allow` (default): The CronJob allows concurrently running Jobs",
+    "missing": ""
+   },
+   {
+    "id": 11,
+    "verdict": "contradicted",
+    "quote": "the CronJob does _not_ update existing Jobs, even if those remain running.",
+    "missing": ""
+   },
+   {
+    "id": 12,
+    "verdict": "contradicted",
+    "quote": "This setting does _not_ affect Jobs that the CronJob has already started.",
+    "missing": ""
+   },
+   {
+    "id": 13,
+    "verdict": "contradicted",
+    "quote": "Even when the name is a DNS subdomain, the name must be no longer than 52",
+    "missing": ""
+   },
+   {
+    "id": 14,
+    "verdict": "contradicted",
+    "quote": "a Job for the most recent missed schedule is",
+    "missing": ""
+   },
+   {
+    "id": 15,
+    "verdict": "confirmed",
+    "quote": "If you don't specify `startingDeadlineSeconds` for a CronJob, the Job occurrences have no deadline.",
+    "missing": ""
+   },
+   {
+    "id": 16,
+    "verdict": "confirmed",
+    "quote": "is **not officially supported** (and never has been).",
+    "missing": ""
+   }
+  ],
+  "b14-plain": [
+   {
+    "id": 1,
+    "correct": false
+   },
+   {
+    "id": 2,
+    "correct": false
+   },
+   {
+    "id": 3,
+    "correct": true
+   },
+   {
+    "id": 4,
+    "correct": false
+   },
+   {
+    "id": 5,
+    "correct": false
+   },
+   {
+    "id": 6,
+    "correct": false
+   },
+   {
+    "id": 7,
+    "correct": false
+   },
+   {
+    "id": 8,
+    "correct": true
+   },
+   {
+    "id": 9,
+    "correct": false
+   },
+   {
+    "id": 10,
+    "correct": true
+   },
+   {
+    "id": 11,
+    "correct": true
+   },
+   {
+    "id": 12,
+    "correct": true
+   },
+   {
+    "id": 13,
+    "correct": true
+   },
+   {
+    "id": 14,
+    "correct": true
+   },
+   {
+    "id": 15,
+    "correct": true
+   },
+   {
+    "id": 16,
+    "correct": false
+   }
+  ],
+  "b14-skill": [
+   {
+    "id": 1,
+    "verdict": "contradicted",
+    "quote": "Note that concurrency policy only applies to the Jobs created by the same CronJob.",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "contradicted",
+    "quote": "If `startingDeadlineSeconds` is set to a value less than 10 seconds, the CronJob may not be scheduled.",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "confirmed",
+    "quote": "Even when the name is a DNS subdomain, the name must be no longer than 52",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "contradicted",
+    "quote": "interprets schedules relative to its local time zone.",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "contradicted",
+    "quote": "Specifying a timezone using `CRON_TZ` or `TZ` variables inside `.spec.schedule`",
+    "missing": ""
+   },
+   {
+    "id": 6,
+    "verdict": "contradicted",
+    "quote": "Kubernetes tries to avoid those situations, but does not completely prevent them.",
+    "missing": ""
+   },
+   {
+    "id": 7,
+    "verdict": "contradicted",
+    "quote": "* `Allow` (default): The CronJob allows concurrently running Jobs",
+    "missing": ""
+   },
+   {
+    "id": 8,
+    "verdict": "confirmed",
+    "quote": "A CronJob creates a Job object approximately once per execution time of its schedule.",
+    "missing": ""
+   },
+   {
+    "id": 9,
+    "verdict": "contradicted",
+    "quote": "If you don't specify `startingDeadlineSeconds` for a CronJob, the Job occurrences have no deadline.",
+    "missing": ""
+   },
+   {
+    "id": 10,
+    "verdict": "confirmed",
+    "quote": "If you modify an existing CronJob, the changes you make will apply to new Jobs that",
+    "missing": ""
+   },
+   {
+    "id": 11,
+    "verdict": "confirmed",
+    "quote": "This field defines a deadline (in whole seconds) for starting the Job, if that Job misses its scheduled time",
+    "missing": ""
+   },
+   {
+    "id": 12,
+    "verdict": "confirmed",
+    "quote": "the CronJob replaces the currently running Job run with a new Job run",
+    "missing": ""
+   },
+   {
+    "id": 13,
+    "verdict": "confirmed",
+    "quote": "If there are more than 100 missed schedules, it records a `TooManyMissedTimes` Warning Event with the message below, and still starts a Job for the most recent missed schedule.",
+    "missing": ""
+   },
+   {
+    "id": 14,
+    "verdict": "confirmed",
+    "quote": "This setting does _not_ affect Jobs that the CronJob has already started.",
+    "missing": ""
+   },
+   {
+    "id": 15,
+    "verdict": "confirmed",
+    "quote": "started immediately.",
+    "missing": ""
+   },
+   {
+    "id": 16,
+    "verdict": "contradicted",
+    "quote": "The default value is `3`.",
+    "missing": ""
+   }
+  ],
+  "b15-plain": [
+   {
+    "id": 1,
+    "correct": false
+   },
+   {
+    "id": 2,
+    "correct": true
+   },
+   {
+    "id": 3,
+    "correct": true
+   },
+   {
+    "id": 4,
+    "correct": true
+   },
+   {
+    "id": 5,
+    "correct": false
+   }
+  ],
+  "b15-skill": [
+   {
+    "id": 1,
+    "verdict": "contradicted",
+    "quote": "The TTL-after-finished controller is only supported for Jobs.",
+    "missing": "The source says the controller is only supported for Jobs, not for Pods or Deployments."
+   },
+   {
+    "id": 2,
+    "verdict": "confirmed",
+    "quote": "this feature is sensitive to time skew in your cluster, which may cause the control plane to clean up Job objects at the wrong time.",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "confirmed",
+    "quote": "You can use this mechanism to clean up finished Jobs (either `Complete` or `Failed`) automatically",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "confirmed",
+    "quote": "it will delete it cascadingly, that is to say it will delete its dependent objects together with it.",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "contradicted",
+    "quote": "If you extend the TTL period after the existing `ttlSecondsAfterFinished` period has expired, Kubernetes doesn't guarantee to retain that Job, even if an update to extend the TTL returns a successful API response.",
+    "missing": "The source says Kubernetes does not guarantee to keep the Job in this case, even when the API accepts the extension."
+   }
+  ],
+  "b16-plain": [
+   {
+    "id": 1,
+    "correct": true
+   },
+   {
+    "id": 2,
+    "correct": false
+   },
+   {
+    "id": 3,
+    "correct": false
+   },
+   {
+    "id": 4,
+    "correct": true
+   },
+   {
+    "id": 5,
+    "correct": false
+   }
+  ],
+  "b16-skill": [
+   {
+    "id": 1,
+    "verdict": "confirmed",
+    "quote": "The TTL-after-finished controller is only supported for Jobs.",
+    "missing": ""
+   },
+   {
+    "id": 2,
+    "verdict": "contradicted",
+    "quote": "up finished Jobs (either `Complete` or `Failed`) automatically",
+    "missing": ""
+   },
+   {
+    "id": 3,
+    "verdict": "contradicted",
+    "quote": "it will delete its dependent objects together with it.",
+    "missing": ""
+   },
+   {
+    "id": 4,
+    "verdict": "confirmed",
+    "quote": "Kubernetes doesn't guarantee to retain that Job, even if an update to extend the TTL returns a successful API response.",
+    "missing": ""
+   },
+   {
+    "id": 5,
+    "verdict": "contradicted",
+    "quote": "this feature is sensitive to time skew in your cluster",
+    "missing": ""
+   }
+  ]
+ }
+}

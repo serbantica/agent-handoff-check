@@ -6,7 +6,7 @@ sector: "Software development"
 solution:
   need: "Agent handoff: is the data checked?"
   does: "Compares each claim an agent hands over with its full source, and stops the flow at the level you choose."
-  agents: "An installable skill; the script around it runs, the test with a real model is not done yet."
+  agents: "An installable skill; the script around it runs, in the test with real models it did no better than a simple request to check."
 declared_stage: concept
 repo: "https://github.com/serbantica/agent-handoff-check"
 intent_owner: "Serban (demo); the technical owner of the flow at a real client"
@@ -41,9 +41,11 @@ C2 and C5 measure the product: how often it stops for nothing, and whether it is
 
 ## Where it stands
 
-The skill can be installed, and the script around it works. In our tests it refused every invented quote, and it gave no "confirmed" for any of 20 sources that were cut off, unreachable, behind a login or replaced by a summary.
+The skill did not earn its place, so it is not offered for download. Given the whole page, a simple request to check already caught all 100 wrong claims, with both models we tried. The skill caught them too, so it had nothing to add. On its strict level it also stopped 22 of 100 correct claims, because it asked for details that did not matter. On balanced it stopped none.
 
-What matters most is not measured yet: how many wrong claims a real model still confirms, how often it stops for nothing, and whether it does better than a simple request to check. If it does not let at most half as many errors through, the skill will not be offered for download.
+The checks around it work: no invented quote was accepted, and none of 20 sources that were cut off, unreachable, behind a login or replaced by a summary led to a "confirmed".
+
+The test always gave the model the whole page. It does not show what happens when an agent has read only a part of it, which is where this problem starts.
 
 ## P — Problem: benefit and beneficiary
 
@@ -141,16 +143,17 @@ flowchart LR
 
 | ID | Threshold | Result | Measured where |
 |---|---|---|---|
-| C1 | At most 2 of 100 | Not measured yet | `runs/` (real model) |
-| C2 | At most 5 and 1 of 100 | Not measured yet | `runs/` (real model) |
+| C1 | At most 2 of 100 | Pass: 0 of 100 | `runs/` (real model) |
+| C2 | At most 5 and 1 of 100 | **Fail:** 22 on strict, 0 on balanced | `runs/` (real model) |
 | C3 | 100% | 0 of 300 forged quotes accepted, 100 of 100 real ones accepted | CI |
 | C4 | 20 of 20 | 20 of 20 | CI |
-| C5 | At most half as many | Not measured yet | `runs/` (real model) |
+| C5 | At most half as many | **Fail:** 0 errors pass with the skill, and 0 with a simple request | `runs/` (real model) |
 
 - **In-use validation (required):** the report shows each verdict with its quote, source and date. It has not been observed in a real flow.
 - **Judge agreement:** not measured yet.
 - **Drift observed:** none so far. C4 first gave 19 of 20: a text cut in the middle of a sentence was accepted. It was fixed in the script, not in the threshold ([docs/criteria-log.md](docs/criteria-log.md)).
-- **Limits:** a real quote can still fail to support the claim; only C1 measures that. A text file cut exactly between two sentences cannot be recognised as cut. The date of the source is shown only if the server gives one. The check does not know whether the source itself is right or out of date.
+- **Second model, shown and not counted:** 0 wrong claims confirmed, 11 correct ones stopped on strict, 0 on balanced; the simple request again let no error through.
+- **Limits:** the planted errors may be easier than those of a real agent, and the model always had the whole source. A real quote can still fail to support the claim; only C1 measures that. A text file cut exactly between two sentences cannot be recognised as cut. The date of the source is shown only if the server gives one. The check does not know whether the source itself is right or out of date.
 
 ## O — Only if asked: technical detail
 

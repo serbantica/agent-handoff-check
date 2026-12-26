@@ -34,7 +34,7 @@ def quote_cases():
             forged = [" ".join(words[:-1] + ["never"]), " ".join(words[:3] + ["not"] + words[3:]), p["passage"] + " " + other["passage"]]
             key = str(ROOT / f"data/sources/{p['source']}.md")
             for kind, q in [("real", p["passage"])] + [("forged", f) for f in forged]:
-                v, _ = check.judge_claim({"claim": "The source says so.", "source": key, "verdict": "confirmed", "quote": q}, src)
+                v, _ = check.judge_claim({"claim": "The source says so.", "source": key, "verdict": "confirmed", "quote": q}, {key: src[key]})
                 out[kind].append(v == "confirmed")
     return out
 
@@ -125,7 +125,7 @@ def score(rec):
                 pid, truth = c["key"].split("-")
                 n["missing_answers"] += (i not in plain) + (i not in skill)
                 # A missing answer counts against the skill: a wrong claim as confirmed, a correct one as stopped.
-                v = check.judge_claim({**skill[i], "claim": c["claim"], "source": key}, src)[0] if i in skill else ("confirmed" if truth == "wrong" else "contradicted")
+                v = check.judge_claim({**skill[i], "claim": c["claim"], "source": key, "source2": key}, {key: src[key]})[0] if i in skill else ("confirmed" if truth == "wrong" else "contradicted")
                 ok = plain.get(i, {}).get("correct", False)
                 n[truth] += 1
                 if truth == "wrong":

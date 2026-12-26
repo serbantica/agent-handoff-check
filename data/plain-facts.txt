@@ -1,0 +1,50 @@
+0|about-webhooks|A webhook name can have up to 72 characters.|A webhook name can have up to 72 characters.
+0|types-of-webhooks|You can add a note of up to 310 characters to each webhook.|Each webhook can have a note of up to 310 characters.
+0|redelivering-webhooks|Forgely adds the header `X-Forgely-Replay` to a delivery that is sent again.|A delivery that is sent again carries the header X-Forgely-Replay.
+0|viewing-webhook-deliveries|You can export the delivery log as a CSV file.|The delivery log can be exported as a CSV file.
+0|editing-webhooks|Each edit of a webhook is recorded with the name of the person who made it.|Each edit of a webhook is recorded with the name of the person who made it.
+0|using-pagination-in-the-rest-api|The header `X-Forgely-Total` gives the number of results.|The header X-Forgely-Total gives the number of results.
+0|rest/quickstart|Dates in responses use the UTC time zone.|Dates in REST API responses are in the UTC time zone.
+0|troubleshooting-the-rest-api|Every error response contains a field named `trace_id`.|Every error response of the REST API contains a field named trace_id.
+0|libraries-for-the-rest-api|The official libraries are released on the second Tuesday of each month.|The official libraries are released on the second Tuesday of each month.
+0|best-practices-for-using-the-rest-api|Send the header `X-Forgely-Dry-Run` to check a request without changing anything.|With the header X-Forgely-Dry-Run, a request is checked without changing anything.
+0|introduction-to-graphql|An alias can have up to 58 characters.|A GraphQL alias can have up to 58 characters.
+0|forming-calls-with-graphql|Comments in a query are ignored and do not count towards its size.|Comments in a GraphQL query do not count towards its size.
+0|migrating-from-rest-to-graphql|The migration report lists each REST call with its replacement.|The migration report lists each REST call with its replacement.
+0|using-graphql-clients|The schema file is published every Monday.|The GraphQL schema file is published every Monday.
+0|deployments-and-environments|An environment name can have up to 235 characters.|An environment name can have up to 235 characters.
+0|actions/reference/runners/larger-runners|A runner group can have a color, which is shown in the job list.|A runner group can have a color, which is shown in the job list.
+0|workflow-commands|A warning message is shown in orange in the log.|A warning message is shown in orange in the workflow log.
+0|metadata-syntax|An action can declare up to 88 inputs.|An action can declare up to 88 inputs.
+0|artifact-attestations|An attestation can be checked without an internet connection.|An attestation can be checked without an internet connection.
+0|contexts|The context `forgely.season` returns the current quarter.|The context forgely.season returns the current quarter.
+0|kubernetes-admissions-controller|The controller writes its decisions to a log named `admission.log`.|The admissions controller writes its decisions to a log named admission.log.
+0|introduction-to-forgely-packages|A package description can have up to 1,300 characters.|A package description can have up to 1,300 characters.
+0|viewing-packages|The package list can be sorted by the date of the last download.|The package list can be sorted by the date of the last download.
+0|working-with-the-nuget-registry|The registry accepts packages signed with an expired certificate and marks them.|The NuGet registry accepts packages signed with an expired certificate and marks them.
+0|working-with-the-npm-registry|The registry rejects a package without a `repository` field.|The npm registry rejects a package without a repository field.
+0|forgely-pages-limits|A site can have up to 21,000 files.|A Pages site can have up to 21,000 files.
+0|creating-a-forgely-pages-site|The first build of a new site sends an email to its owner.|The first build of a new Pages site sends an email to its owner.
+0|testing-your-forgely-pages-site-locally-with-jekyll|The local preview runs on port 4170.|The local preview of a Jekyll site runs on port 4170.
+0|troubleshooting-jekyll-build-errors-for-forgely-pages-sites|The build log marks the first error with a red arrow.|The build log marks the first error with a red arrow.
+0|about-repositories|A repository description can have up to 365 characters.|A repository description can have up to 365 characters.
+0|best-practices-for-repositories|The health page of a repository is calculated again every Sunday.|The health page of a repository is calculated again every Sunday.
+0|managing-releases-in-a-repository|A release title can have up to 135 characters.|A release title can have up to 135 characters.
+0|about-protected-branches|A protected branch is marked with a shield in the branch list.|A protected branch is marked with a shield in the branch list.
+0|troubleshooting-rules|The rule log shows the name of the rule that blocked a push.|The rule log shows the name of the rule that blocked a push.
+0|viewing-and-understanding-files|A line link stays the same after a file is formatted.|A link to a line stays the same after the file is formatted.
+0|moving-a-file-to-a-new-location|A move creates a commit with the prefix `mv:`.|Moving a file creates a commit with the prefix mv:.
+0|viewing-a-projects-contributors|Contributors are listed in the order of their first commit.|Contributors are listed in the order of their first commit.
+0|about-citation-files|The citation button offers the APA and BibTeX formats.|The citation button offers the APA and BibTeX formats.
+0|developing-in-a-codespace|The status bar shows the time left before the codespace stops.|The status bar shows the time left before the codespace stops.
+0|creating-a-codespace-from-a-template|A codespace name has two words and a number.|A codespace name has two words and a number.
+0|introduction-to-dev-containers|A comment in the configuration file starts with two slashes.|A comment in the dev container configuration file starts with two slashes.
+0|specifying-recommended-secrets-for-a-repository|You can recommend up to 27 secrets.|A repository can recommend up to 27 secrets.
+0|facilitating-quick-creation-and-resumption-of-codespaces|The quick-start badge is available in 3 sizes.|The quick-start badge is available in 3 sizes.
+0|setting-up-your-python-project-for-codespaces|The sample project prints its version when it starts.|The Python sample project prints its version when it starts.
+0|about-teams|A team name can have up to 78 characters.|A team name can have up to 78 characters.
+0|viewing-api-insights-in-your-organization|The chart can be downloaded as an SVG file.|The API insights chart can be downloaded as an SVG file.
+0|governing-how-people-use-repositories-in-your-organization|Each policy has an owner, who receives a yearly reminder to review it.|Each policy has an owner, who receives a yearly reminder to review it.
+0|limiting-oauth-app-and-forgely-app-access-requests-and-installations|A rejected request shows the reason to the person who made it.|A rejected request shows the reason to the person who made it.
+0|managing-the-commit-signoff-policy-for-your-organization|The signoff line is added in the browser without any extra step.|In the browser, the signoff line is added without any extra step.
+0|deleting-an-organization-account|The name of a deleted organization can be used again after 95 days.|The name of a deleted organization can be used again after 95 days.

@@ -1,0 +1,20 @@
+# Creating a template repository
+
+## About template repositories
+
+You can create a template from an existing repository. Anyone with access to the template repository can create a new repository based on the template with the same directory structure, branches, and files.
+
+## Creating a template repository
+
+To create a template repository, you must create a repository, then make the repository a template. For more information about creating a repository, see [the page about /repositories/creating-and-managing-repositories/creating-a-new-repository](/repositories/creating-and-managing-repositories/creating-a-new-repository).
+
+After you make your repository a template, anyone with access to the repository can generate a new repository with the same directory structure and files as your default branch. They can also choose to include all the other branches in your repository. Branches created from a template have unrelated histories, so you cannot create pull requests or merge between the branches. For more information, see [the page about /repositories/creating-and-managing-repositories/creating-a-repository-from-a-template](/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+
+> [!NOTE]
+> Your template repository cannot include files stored using Git LFS.
+
+1. On Forgely, navigate to the main page of the repository.
+1. Under your repository name, click **gear Settings**. If you cannot see the "Settings" tab, select the **More** dropdown menu, then click **Settings**.
+
+   ![Screenshot of a repository header showing the tabs. The "Settings" tab is highlighted by a dark orange outline.](/assets/images/help/repository/repo-actions-settings.png)
+1. Select **Template repository**.

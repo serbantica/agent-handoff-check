@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The part of the check that no model decides. Standard library only.
 
-  check.py save <url-or-file> <out-dir>          keeps the full text of a source and says if it is complete
+  check.py save <url-file-or-folder> <out-dir>   keeps the full text of a source, or of every text file in a folder
+  check.py find <out-dir> <claim-id> <words>     searches everything saved, and logs that this claim was searched
   check.py judge <verdicts.json> <out-dir> [--level relaxed|balanced|strict]
 
 `judge` can only lower a verdict, never raise one. It exits with 0 when the data may go on,
@@ -14,6 +15,7 @@ import html
 import html.parser
 import http.client
 import json
+import math
 import pathlib
 import re
 import sys
@@ -28,6 +30,9 @@ STOPS = {  # which verdicts stop the flow, by level
     "strict": {"contradicted", "not_found", "partly", "not_verifiable"},
 }
 MIN_QUOTE_WORDS = 4
+MIN_SEARCHES = 2  # per claim, with different words, when more than one source was saved
+SKIP_DIRS = {".git", "node_modules", ".venv", "__pycache__", "dist", "build"}
+STOPWORDS = set("a an and are as at be by can for from has have if in is it its of on or that the this to up was when which will with you your".split())
 MIN_SOURCE_WORDS = 40
 LOGIN = re.compile(r"\b(sign in|log in|login|enable javascript|verify you are human|access denied)\b", re.I)
 
@@ -126,6 +131,71 @@ def save(where, out_dir):
     return meta
 
 
+def save_folder(where, out_dir):
+    """Every readable text file. A local file is read whole, so only an unreadable one is incomplete."""
+    out, root, metas = pathlib.Path(out_dir), pathlib.Path(where), []
+    out.mkdir(parents=True, exist_ok=True)
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    for f in sorted(root.rglob("*")):
+        if not f.is_file() or SKIP_DIRS & set(f.relative_to(root).parts) or f.stat().st_size > 2_000_000:
+            continue
+        data = f.read_bytes()
+        if b"\0" in data[:4096]:
+            continue
+        name, raw = f.relative_to(root).as_posix(), data.decode("utf-8", errors="replace")
+        text = page_text(raw) if f.suffix.lower() in (".html", ".htm") else raw.strip()
+        sid = hashlib.sha256(name.encode()).hexdigest()[:10]
+        meta = {"id": sid, "source": name, "read_at": now, "source_date": None, "words": len(text.split()), "complete": bool(text),
+                "problems": [] if text else ["the file is empty"], "sha256": hashlib.sha256(text.encode()).hexdigest()}
+        (out / f"{sid}.txt").write_text(text, encoding="utf-8")
+        (out / f"{sid}.json").write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8")
+        metas.append(meta)
+    return {"saved": len(metas), "words": sum(m["words"] for m in metas)}
+
+
+def terms(s):
+    out = []
+    for w in re.findall(r"[a-z0-9]+", plain(s)):
+        if w not in STOPWORDS:
+            out.append(re.sub(r"[ey]$", "", re.sub(r"(ies|(?<=[sxz])es|(?<!s)s|ing|ed)$", "", w)) if len(w) > 4 else w)
+    return out
+
+
+def passages(sources):
+    """(source name, paragraph, its terms) for every paragraph of every saved source."""
+    out = []
+    for name, (meta, text) in sources.items():
+        if name == meta["source"]:
+            title = terms(text.split("\n", 1)[0])
+            out += [(name, p.strip(), terms(p) + title) for p in re.split(r"\n\s*\n", text) if p.strip()]
+    return out
+
+
+def cut(text, q, width):
+    """A long passage is cut around the sentence that holds most of the words, never only at its start."""
+    if len(text) <= width:
+        return text
+    starts = [0] + [m.end() for m in re.finditer(r"[.!?:]\s+|\n", text)]
+    best = max(zip(starts, starts[1:] + [len(text)]), key=lambda s: len(q & set(terms(text[s[0]:s[1]]))))
+    a = max(0, min(best[0] - width // 3, len(text) - width))
+    return ("[cut] " if a else "") + text[a:a + width] + (" [cut]" if a + width < len(text) else "")
+
+
+def find(index, words, top=10, width=700):
+    """BM25, the usual ranking of search engines, over paragraphs."""
+    n, q = len(index), set(terms(words))
+    avg = sum(len(t) for _, _, t in index) / max(n, 1)
+    df = {w: sum(w in t for _, _, t in index) for w in q}
+    hits = []
+    for name, text, t in index:
+        score = sum(math.log(1 + (n - df[w] + .5) / (df[w] + .5)) * t.count(w) * 2.2 / (t.count(w) + 1.2 * (.25 + .75 * len(t) / avg)) for w in q if w in t)
+        if score:
+            hits.append((score, name, text))
+    hits.sort(key=lambda h: (-h[0], h[1]))
+    return {"searched_sources": len({x[0] for x in index}), "matches": len(hits), "shown": min(top, len(hits)),
+            "passages": [{"source": s, "text": cut(t, q, width)} for _, s, t in hits[:top]]}
+
+
 def plain(s):
     """Same words, whatever the typography: quotes, dashes, spaces, Markdown marks and links."""
     s = unicodedata.normalize("NFKC", html.unescape(s))
@@ -142,8 +212,10 @@ def numbers(s):
     return {n.replace(",", "").rstrip(".") for n in re.findall(r"\d[\d,]*(?:\.\d+)*", s)}
 
 
-def judge_claim(c, sources):
-    """The model's verdict, after the rules. Returns (verdict, reasons for lowering it)."""
+def judge_claim(c, sources, searches=None):
+    """The model's verdict, after the rules. Returns (verdict, reasons for lowering it).
+
+    With more than one source, a claim cannot be confirmed until the whole set was searched for it."""
     v = c.get("verdict")
     if v not in VERDICTS:
         return "not_verifiable", [f"unknown verdict {v!r}"]
@@ -165,9 +237,18 @@ def judge_claim(c, sources):
             return "not_verifiable", [f"no quote of at least {MIN_QUOTE_WORDS} words"]
         if q not in plain(text):
             return "not_verifiable", ["the quote is not in the source"]
-        missing = numbers(c.get("claim", "")) - numbers(c["quote"])
+        quoted = c["quote"]
+        if c.get("quote2"):
+            other = sources.get(c.get("source2") or c.get("source"))
+            if other is None or not other[0]["complete"] or len(plain(c["quote2"]).split()) < MIN_QUOTE_WORDS or plain(c["quote2"]) not in plain(other[1]):
+                return "not_verifiable", ["the second quote is not in its source"]
+            quoted += " " + c["quote2"]
+        missing = numbers(c.get("claim", "")) - numbers(quoted)
         if v == "confirmed" and missing:
             return "partly", ["numbers not in the quote: " + ", ".join(sorted(missing))]
+        done = {" ".join(sorted(set(terms(w)))) for w in (searches or {}).get(str(c.get("id")), [])} - {""}
+        if v == "confirmed" and len({m["source"] for m, _ in sources.values()}) > 1 and len(done) < MIN_SEARCHES:
+            return "not_verifiable", [f"the other sources were searched {len(done)} times for this claim, not {MIN_SEARCHES}"]
     return v, []
 
 
@@ -181,16 +262,26 @@ def load_sources(out_dir):
     return found
 
 
-def judge(claims, sources, level):
+def load_searches(out_dir):
+    out, log = {}, pathlib.Path(out_dir) / "searches.jsonl"
+    for line in log.read_text(encoding="utf-8").splitlines() if log.exists() else []:
+        s = json.loads(line)
+        out.setdefault(str(s["claim"]), []).append(s["words"])
+    return out
+
+
+def judge(claims, sources, level, searches=None):
     rows = []
     for i, c in enumerate(claims, 1):
-        v, why = judge_claim(c, sources)
+        v, why = judge_claim({"id": i, **c}, sources, searches)
         meta = (sources.get(c.get("source")) or ({},))[0]
         rows.append({"id": c.get("id", i), "claim": c.get("claim", ""), "verdict": v, "model_verdict": c.get("verdict"), "lowered_because": why,
                      "quote": c.get("quote"), "missing": c.get("missing"), "source": meta.get("source", c.get("source")),
                      "source_date": meta.get("source_date"), "read_at": meta.get("read_at"), "stops": v in STOPS[level]})
     stop = not rows or any(r["stops"] for r in rows)
-    return {"level": level, "decision": "stop" if stop else "pass", "claims": rows}
+    read = {m["source"] for m, _ in sources.values()}
+    return {"level": level, "decision": "stop" if stop else "pass",
+            "covered": f"{len(read)} saved sources. Nothing outside them was checked.", "claims": rows}
 
 
 def main(argv=None):
@@ -203,16 +294,26 @@ def main(argv=None):
     b.add_argument("verdicts")
     b.add_argument("out_dir")
     b.add_argument("--level", choices=STOPS, default="strict")
+    f = sub.add_parser("find")
+    f.add_argument("out_dir")
+    f.add_argument("claim")
+    f.add_argument("words")
     o = p.parse_args(argv)
     if o.cmd == "save":
-        meta = save(o.where, o.out_dir)
+        meta = (save_folder if pathlib.Path(o.where).is_dir() else save)(o.where, o.out_dir)
         print(json.dumps(meta, indent=1, ensure_ascii=False))
+        return 0
+    if o.cmd == "find":
+        found = find(passages(load_sources(o.out_dir)), o.words)
+        with (pathlib.Path(o.out_dir) / "searches.jsonl").open("a", encoding="utf-8") as log:
+            log.write(json.dumps({"claim": o.claim, "words": o.words}, ensure_ascii=False) + "\n")
+        print(json.dumps(found, indent=1, ensure_ascii=False))
         return 0
     try:
         claims = json.loads(pathlib.Path(o.verdicts).read_text(encoding="utf-8"))["claims"]
         if not isinstance(claims, list) or not all(isinstance(c, dict) for c in claims):
             raise TypeError("claims must be a list of objects")
-        report = judge(claims, load_sources(o.out_dir), o.level)
+        report = judge(claims, load_sources(o.out_dir), o.level, load_searches(o.out_dir))
     except (OSError, ValueError, KeyError, TypeError) as e:
         print(f"cannot read the verdicts: {type(e).__name__}: {e}", file=sys.stderr)
         return 2

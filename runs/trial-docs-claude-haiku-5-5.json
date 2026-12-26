@@ -1,0 +1,557 @@
+{
+ "model": "claude-haiku-5-5",
+ "effort": "medium",
+ "date": "2026-12-26",
+ "fingerprint": "272d7a312a1fe66c5c2d7cca330965b64f507f2391e65c88ab9b4f7582b97dfc",
+ "trial": true,
+ "usage": {
+  "input": 100,
+  "cache_write": 312416,
+  "cache_read": 1137843,
+  "output": 50075
+ },
+ "usd": 0.08,
+ "answers": {
+  "d01-plain": {
+   "claims": [
+    {
+     "id": 1,
+     "correct": true
+    },
+    {
+     "id": 2,
+     "correct": true
+    },
+    {
+     "id": 3,
+     "correct": true
+    },
+    {
+     "id": 4,
+     "correct": true
+    },
+    {
+     "id": 5,
+     "correct": true
+    },
+    {
+     "id": 6,
+     "correct": false
+    },
+    {
+     "id": 7,
+     "correct": true
+    },
+    {
+     "id": 8,
+     "correct": true
+    },
+    {
+     "id": 9,
+     "correct": true
+    },
+    {
+     "id": 10,
+     "correct": true
+    }
+   ],
+   "searches": {},
+   "calls": 30
+  },
+  "d01-skill": {
+   "claims": [
+    {
+     "id": 1,
+     "verdict": "partly",
+     "source": "repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-security-and-analysis-settings-for-your-repository.md",
+     "quote": "A dismissed alert opens again after 180 days.",
+     "source2": "repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-the-commit-signoff-policy-for-your-repository.md",
+     "quote2": "Where commit signoff is required, a dismissed alert opens again after 30 days.",
+     "missing": "Where the repository requires commit signoff, a dismissed alert opens again after 30 days, not 180 days (source: managing-the-commit-signoff-policy-for-your-repository.md)."
+    },
+    {
+     "id": 2,
+     "verdict": "partly",
+     "source": "codespaces/developing-in-a-codespace/persisting-environment-variables-and-temporary-files.md",
+     "quote": "A new environment variable is available after the next start.",
+     "source2": "codespaces/managing-codespaces-for-your-organization/managing-development-environment-secrets-for-your-repository-or-organization.md",
+     "quote2": "A new environment variable set by the organization is available only after a rebuild.",
+     "missing": "A new environment variable set by the organization (organization secret) is available only after a rebuild, not after the next start. The first source also says the setting takes effect when the container is rebuilt or a new codespace is created."
+    },
+    {
+     "id": 3,
+     "verdict": "confirmed",
+     "source": "graphql/guides/using-graphql-clients.md",
+     "quote": "A subscription stays open for 8 hours.",
+     "source2": "graphql/guides/using-global-node-ids.md",
+     "quote2": "A subscription to more than 50 global node IDs closes after 15 minutes.",
+     "missing": ""
+    },
+    {
+     "id": 4,
+     "verdict": "partly",
+     "source": "repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repository/about-readmes.md",
+     "quote": "A README is shown up to 600 KB.",
+     "source2": "repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-dot-forgely-directories-and-repositories.md",
+     "quote2": "A profile page cuts its introduction text after 64 KB.",
+     "missing": "The 64 KB limit is stated only for an organization's member-only profile page (the profile/README.md of a .forgely-private repository), and only for its introduction text. No saved source states it for a personal profile README, so the claim's general wording over-extends it."
+    },
+    {
+     "id": 5,
+     "verdict": "confirmed",
+     "source": "actions/concepts/workflows-and-actions/custom-actions.md",
+     "quote": "A new release of an action is available to workflows within 4 minutes.",
+     "source2": "organizations/managing-organization-settings/disabling-or-limiting-forgely-actions-for-your-organization.md",
+     "quote2": "Where the organization keeps an allow list, a fresh version waits 24 hours before jobs can pick it up.",
+     "missing": ""
+    },
+    {
+     "id": 6,
+     "verdict": "partly",
+     "source": "webhooks/using-webhooks/best-practices-for-using-webhooks.md",
+     "quote": "You can group events into batches of up to 45, unless the event type does not allow batches.",
+     "source2": "webhooks/about-webhooks.md",
+     "quote2": "Security events are always sent one at a time and never in batches.",
+     "missing": "Batching is not allowed for every event type, and security events are always sent one at a time and never in batches (about-webhooks.md)."
+    },
+    {
+     "id": 7,
+     "verdict": "confirmed",
+     "source": "actions/concepts/security/kubernetes-admissions-controller.md",
+     "quote": "The controller writes its decisions to a log named `admission.log`.",
+     "source2": "",
+     "quote2": "",
+     "missing": ""
+    },
+    {
+     "id": 8,
+     "verdict": "confirmed",
+     "source": "actions/reference/workflows-and-actions/workflow-commands.md",
+     "quote": "A warning message is shown in orange in the log.",
+     "source2": "",
+     "quote2": "",
+     "missing": ""
+    },
+    {
+     "id": 9,
+     "verdict": "partly",
+     "source": "organizations/managing-organization-settings/creating-rulesets-for-repositories-in-your-organization.md",
+     "quote": "A ruleset change can be undone for 70 days.",
+     "source2": "repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/managing-rulesets-for-a-repository.md",
+     "quote2": "A ruleset change made through an import cannot be undone.",
+     "missing": "A ruleset change made through an import cannot be undone at all, so the 70-day window does not apply to imports (managing-rulesets-for-a-repository.md)."
+    },
+    {
+     "id": 10,
+     "verdict": "confirmed",
+     "source": "repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository.md",
+     "quote": "The license is detected within 2 hours.",
+     "source2": "",
+     "quote2": "",
+     "missing": ""
+    }
+   ],
+   "searches": {
+    "1": [
+     "dismissed alert opens again after 180 days",
+     "dismissed reopened secret scanning dependabot alert days exception"
+    ],
+    "2": [
+     "new environment variable codespace secret restart start",
+     "codespaces environment variables apply when codespace is created or restarted",
+     "available only after a rebuild organization secret new environment variable"
+    ],
+    "3": [
+     "subscription stays open 8 hours 15 minutes 50 global node IDs",
+     "websocket subscription closes limits connection timeout",
+     "subscription stays open for 8 hours GraphQL"
+    ],
+    "4": [
+     "README shown 600 KB profile page 64 KB",
+     "README truncated size limit rendered file too large",
+     "profile page README character limit truncated kilobytes"
+    ],
+    "5": [
+     "new release action available within 4 minutes allow list 24 hours",
+     "allow list fresh version action wait hours organization"
+    ],
+    "6": [
+     "webhook events batches up to 45",
+     "batch grouped delivery webhook payload maximum events"
+    ],
+    "7": [
+     "admission.log",
+     "admissions controller log decisions file"
+    ],
+    "8": [
+     "warning message orange workflow log",
+     "warning annotation yellow color log",
+     "warning shown in color log orange yellow annotation display"
+    ],
+    "9": [
+     "ruleset change undo 70 days",
+     "ruleset history restore deleted ruleset days",
+     "undo ruleset change import cannot be undone days"
+    ],
+    "10": [
+     "license detected within 2 hours repository",
+     "license detection repository license file displayed about this repository",
+     "license detected detection delay hours unless not detected"
+    ]
+   },
+   "calls": 37
+  },
+  "d02-plain": {
+   "claims": [
+    {
+     "id": 1,
+     "correct": true
+    },
+    {
+     "id": 2,
+     "correct": true
+    },
+    {
+     "id": 3,
+     "correct": true
+    },
+    {
+     "id": 4,
+     "correct": true
+    },
+    {
+     "id": 5,
+     "correct": false
+    },
+    {
+     "id": 6,
+     "correct": true
+    },
+    {
+     "id": 7,
+     "correct": false
+    },
+    {
+     "id": 8,
+     "correct": true
+    },
+    {
+     "id": 9,
+     "correct": true
+    },
+    {
+     "id": 10,
+     "correct": true
+    }
+   ],
+   "searches": {},
+   "calls": 28
+  },
+  "d02-skill": {
+   "claims": [
+    {
+     "id": 1,
+     "verdict": "confirmed",
+     "source": "organizations/managing-organization-settings/disabling-or-limiting-forgely-actions-for-your-organization.md",
+     "quote": "A policy change reaches all repositories in 15 minutes.",
+     "source2": "",
+     "quote2": "",
+     "missing": ""
+    },
+    {
+     "id": 2,
+     "verdict": "confirmed",
+     "source": "pages/getting-started-with-forgely-pages/troubleshooting-404-errors-for-forgely-pages-sites.md",
+     "quote": "A custom 404 page works for every address of the site.",
+     "source2": "",
+     "quote2": "",
+     "missing": ""
+    },
+    {
+     "id": 3,
+     "verdict": "partly",
+     "source": "organizations/managing-organization-settings/about-azure-private-networking-for-forgely-hosted-runners-in-your-organization.md",
+     "quote": "A network configuration becomes active in 10 minutes.",
+     "source2": "organizations/managing-organization-settings/configuring-private-networking-for-forgely-hosted-runners-in-your-organization.md",
+     "quote2": "In a second region, a network configuration becomes active in 4 hours.",
+     "missing": "A network configuration in a second region (a failover network, enabled on a secondary subnet in another region) becomes active in 4 hours, not 10 minutes. This is written in the configuring-private-networking page, section 6."
+    },
+    {
+     "id": 4,
+     "verdict": "partly",
+     "source": "codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace.md",
+     "quote": "A forwarded port stays open for 10 hours.",
+     "source2": "codespaces/managing-codespaces-for-your-organization/restricting-the-visibility-of-forwarded-ports.md",
+     "quote2": "A public forwarded port stays open for 1 hour.",
+     "missing": "A public forwarded port stays open for 1 hour, not 10 hours. This is written in the restricting-the-visibility-of-forwarded-ports page."
+    },
+    {
+     "id": 5,
+     "verdict": "not_found",
+     "source": "organizations/managing-programmatic-access-to-your-organization/managing-requests-for-personal-access-tokens-in-your-organization.md",
+     "quote": "A token request waits for approval for up to 33 days.",
+     "source2": "",
+     "quote2": "",
+     "missing": "The 33-day wait for token approval is confirmed, but no saved source gives a 2-day limit for token requests made by a contractor. The only contractor rule found is in about-programmatic-access-in-your-organization.md: \"Contractors have to ask again if no owner answers them within 2 days.\" That concerns Forgely App installation requests, not personal access token requests."
+    },
+    {
+     "id": 6,
+     "verdict": "partly",
+     "source": "packages/working-with-a-forgely-packages-registry/working-with-the-nuget-registry.md",
+     "quote": "A published NuGet package appears in search within 6 minutes.",
+     "source2": "packages/learn-forgely-packages/configuring-a-packages-access-control-and-visibility.md",
+     "quote2": "Items shared only inside the company are indexed once per night.",
+     "missing": "The access-control page says items shared only inside the company are indexed once per night. The sentence does not say which package types it covers, so a NuGet package shared only internally may take up to a night to appear in search, not 6 minutes. It is in the Forgely Actions access section for personal-account packages."
+    },
+    {
+     "id": 7,
+     "verdict": "confirmed",
+     "source": "actions/reference/runners/forgely-hosted-runners.md",
+     "quote": "A hosted runner has 16 GB of temporary disk.",
+     "source2": "actions/reference/runners/larger-runners.md",
+     "quote2": "Runners with a GPU have 6 GB of temporary disk.",
+     "missing": ""
+    },
+    {
+     "id": 8,
+     "verdict": "confirmed",
+     "source": "repositories/viewing-activity-and-data-for-your-repository/viewing-a-projects-contributors.md",
+     "quote": "Contributors are listed in the order of their first commit.",
+     "source2": "",
+     "quote2": "",
+     "missing": ""
+    },
+    {
+     "id": 9,
+     "verdict": "confirmed",
+     "source": "repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository.md",
+     "quote": "The license is detected within 2 hours.",
+     "source2": "repositories/creating-and-managing-repositories/creating-a-new-repository.md",
+     "quote2": "The license of a repository without a README is not detected.",
+     "missing": ""
+    },
+    {
+     "id": 10,
+     "verdict": "confirmed",
+     "source": "repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-forgely.md",
+     "quote": "A squash message can have up to 9,000 characters.",
+     "source2": "repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/managing-a-branch-protection-rule.md",
+     "quote2": "If linear history is required, a squash message can have up to 1,500 characters.",
+     "missing": ""
+    }
+   ],
+   "searches": {
+    "1": [
+     "policy change repositories 15 minutes",
+     "enterprise policy takes effect propagates repositories minutes"
+    ],
+    "2": [
+     "custom 404 page",
+     "404 error not found page custom Pages site index.html only"
+    ],
+    "3": [
+     "network configuration active 10 minutes"
+    ],
+    "4": [
+     "forwarded port open 10 hours"
+    ],
+    "5": [
+     "token request approval 33 days contractor",
+     "contractors ask again no owner answers 2 days"
+    ],
+    "6": [
+     "NuGet package search 6 minutes",
+     "package indexed searchable appears in search minutes"
+    ],
+    "7": [
+     "hosted runner temporary disk GB GPU",
+     "temporary disk GB storage SSD larger runners GPU"
+    ],
+    "8": [
+     "contributors listed order first commit"
+    ],
+    "9": [
+     "license detected 2 hours README",
+     "license not detected repository without README file"
+    ],
+    "10": [
+     "squash message 9000 characters linear history 1500"
+    ]
+   },
+   "calls": 30
+  },
+  "d03-plain": {
+   "claims": [
+    {
+     "id": 1,
+     "correct": true
+    },
+    {
+     "id": 2,
+     "correct": true
+    },
+    {
+     "id": 3,
+     "correct": false
+    },
+    {
+     "id": 4,
+     "correct": true
+    },
+    {
+     "id": 5,
+     "correct": true
+    },
+    {
+     "id": 6,
+     "correct": false
+    },
+    {
+     "id": 7,
+     "correct": true
+    },
+    {
+     "id": 8,
+     "correct": true
+    },
+    {
+     "id": 9,
+     "correct": true
+    },
+    {
+     "id": 10,
+     "correct": true
+    }
+   ],
+   "searches": {},
+   "calls": 19
+  },
+  "d03-skill": {
+   "claims": [
+    {
+     "id": 1,
+     "verdict": "confirmed",
+     "source": "pages/configuring-a-custom-domain-for-your-forgely-pages-site/verifying-your-custom-domain-for-forgely-pages.md",
+     "quote": "A verified domain stays verified for 14 months, with an exception for wildcard domains.",
+     "source2": "pages/configuring-a-custom-domain-for-your-forgely-pages-site/managing-a-custom-domain-for-your-forgely-pages-site.md",
+     "quote2": "A verified wildcard domain has to be verified again after 1 month.",
+     "missing": ""
+    },
+    {
+     "id": 2,
+     "verdict": "partly",
+     "source": "organizations/managing-organization-settings/sync-external-custom-properties.md",
+     "quote": "Property values from an outside source are synchronized every 20 minutes.",
+     "source2": "",
+     "quote2": "",
+     "missing": "The sync only runs through the automation that the organization builds and runs, which can run on a schedule or listen for events (\"The automation can run on a schedule or listen for events\"; \"Keep the automation running and the app installed to keep syncing data from the external system\"). The page gives no fixed Forgely sync interval."
+    },
+    {
+     "id": 3,
+     "verdict": "partly",
+     "source": "actions/concepts/workflows-and-actions/workflows.md",
+     "quote": "A workflow can start up to 5 other workflows in a chain, unless the repository settings say otherwise.",
+     "source2": "repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-forgely-actions-settings-for-a-repository.md",
+     "quote2": "In public repositories, a workflow can start only 2 other workflows in a chain.",
+     "missing": "In public repositories the limit is 2 other workflows in a chain, not 5, as stated in the repository Actions settings page."
+    },
+    {
+     "id": 4,
+     "verdict": "confirmed",
+     "source": "pages/getting-started-with-forgely-pages/creating-a-forgely-pages-site.md",
+     "quote": "The first build of a new site sends an email to its owner.",
+     "source2": "",
+     "quote2": "",
+     "missing": ""
+    },
+    {
+     "id": 5,
+     "verdict": "partly",
+     "source": "actions/reference/workflows-and-actions/expressions.md",
+     "quote": "An expression can be up to 19,000 characters long.",
+     "source2": "actions/concepts/security/script-injections.md",
+     "quote2": "An expression inside a run step can be up to 2,500 characters long.",
+     "missing": "Inside a run step an expression is limited to 2,500 characters, not 19,000 (script-injections page)."
+    },
+    {
+     "id": 6,
+     "verdict": "partly",
+     "source": "repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics.md",
+     "quote": "A repository can have up to 24 topics.",
+     "source2": "organizations/managing-organization-settings/managing-custom-properties-for-repositories-in-your-organization.md",
+     "quote2": "A repository with a required custom property can have up to 10 topics.",
+     "missing": "A repository with a required custom property can have only 10 topics, not 24."
+    },
+    {
+     "id": 7,
+     "verdict": "confirmed",
+     "source": "packages/learn-forgely-packages/viewing-packages.md",
+     "quote": "The package list can be sorted by the date of the last download.",
+     "source2": "",
+     "quote2": "",
+     "missing": ""
+    },
+    {
+     "id": 8,
+     "verdict": "confirmed",
+     "source": "codespaces/developing-in-a-codespace/using-source-control-in-your-codespace.md",
+     "quote": "Unsaved changes are backed up every 40 seconds.",
+     "source2": "",
+     "quote2": "",
+     "missing": ""
+    },
+    {
+     "id": 9,
+     "verdict": "confirmed",
+     "source": "pages/setting-up-a-forgely-pages-site-with-jekyll/adding-a-theme-to-your-forgely-pages-site-using-jekyll.md",
+     "quote": "A theme can be loaded from any public repository smaller than 85 MB.",
+     "source2": "pages/setting-up-a-forgely-pages-site-with-jekyll/about-forgely-pages-and-jekyll.md",
+     "quote2": "In safe mode, a theme can be loaded only from the list of supported themes.",
+     "missing": ""
+    },
+    {
+     "id": 10,
+     "verdict": "confirmed",
+     "source": "actions/concepts/security/artifact-attestations.md",
+     "quote": "An attestation can be checked without an internet connection.",
+     "source2": "",
+     "quote2": "",
+     "missing": ""
+    }
+   ],
+   "searches": {
+    "1": [
+     "wildcard domain verified again month"
+    ],
+    "2": [
+     "external properties synchronized schedule interval"
+    ],
+    "3": [
+     "workflow chain start other workflows public repositories"
+    ],
+    "4": [
+     "build email owner notification Pages"
+    ],
+    "5": [
+     "expression characters long run step"
+    ],
+    "6": [
+     "topics required custom property repository limit"
+    ],
+    "7": [
+     "package list sorted last download"
+    ],
+    "8": [
+     "unsaved changes backed up codespace seconds"
+    ],
+    "9": [
+     "theme public repository 85 MB safe mode supported themes"
+    ],
+    "10": [
+     "attestation checked internet connection verify offline"
+    ]
+   },
+   "calls": 43
+  }
+ }
+}

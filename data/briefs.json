@@ -1,0 +1,898 @@
+[
+ {
+  "id": "b01",
+  "source": "github-rest-limits",
+  "claims": [
+   {
+    "key": "22-wrong",
+    "claim": "The point cost of every REST API endpoint is published in the documentation."
+   },
+   {
+    "key": "9-correct",
+    "claim": "A GitHub App installation on a GitHub Enterprise Cloud organization has a rate limit of 15,000 REST requests per hour."
+   },
+   {
+    "key": "2-correct",
+    "claim": "Unauthenticated requests are counted by the IP address they come from."
+   },
+   {
+    "key": "13-wrong",
+    "claim": "The secondary limit for REST API endpoints is 2,000 points per minute."
+   },
+   {
+    "key": "24-wrong",
+    "claim": "The remaining count always goes down by exactly the cost of each request, so code can rely on it."
+   },
+   {
+    "key": "12-correct",
+    "claim": "The limit of 100 concurrent requests is shared between the REST API and the GraphQL API."
+   },
+   {
+    "key": "16-wrong",
+    "claim": "Every endpoint allows 80 content-generating requests per minute."
+   },
+   {
+    "key": "8-correct",
+    "claim": "For a GitHub App installation that is not on a GitHub Enterprise Cloud organization, the scaled rate limit stops at 12,500 requests per hour."
+   },
+   {
+    "key": "7-correct",
+    "claim": "For installations outside GitHub Enterprise Cloud, those with more than 20 repositories receive another 50 requests per hour for each repository."
+   },
+   {
+    "key": "18-wrong",
+    "claim": "GitHub Apps and OAuth apps may make at most 2,000 OAuth access token requests per minute."
+   },
+   {
+    "key": "1-wrong",
+    "claim": "Unauthenticated REST API requests have a primary rate limit of 300 requests per hour."
+   },
+   {
+    "key": "29-correct",
+    "claim": "After a secondary limit, with no retry-after header and x-ratelimit-remaining not at 0, wait at least one minute before retrying."
+   },
+   {
+    "key": "14-correct",
+    "claim": "Of the 90 seconds of CPU time allowed per 60 seconds of real time, at most 60 may be for the GraphQL API."
+   },
+   {
+    "key": "11-correct",
+    "claim": "The GITHUB_TOKEN limit is 1,000 requests per hour per repository, or 15,000 for resources that belong to a GitHub Enterprise Cloud account."
+   },
+   {
+    "key": "25-wrong",
+    "claim": "If the response headers and GET /rate_limit disagree, rely on GET /rate_limit."
+   }
+  ]
+ },
+ {
+  "id": "b02",
+  "source": "github-rest-limits",
+  "claims": [
+   {
+    "key": "2-wrong",
+    "claim": "Unauthenticated requests are counted separately for each application that makes them."
+   },
+   {
+    "key": "11-wrong",
+    "claim": "The GITHUB_TOKEN limit is 1,000 requests per hour per repository for every type of account."
+   },
+   {
+    "key": "18-correct",
+    "claim": "GitHub Apps and OAuth apps may make at most 2,000 OAuth access token requests per hour."
+   },
+   {
+    "key": "16-correct",
+    "claim": "In general, up to 80 content-generating requests per minute and 500 per hour are allowed, and some endpoints have lower limits."
+   },
+   {
+    "key": "14-wrong",
+    "claim": "Up to 90 seconds of CPU time per 60 seconds of real time may be used for the GraphQL API alone."
+   },
+   {
+    "key": "9-wrong",
+    "claim": "A GitHub App installation on a GitHub Enterprise Cloud organization has a rate limit of 12,500 REST requests per hour."
+   },
+   {
+    "key": "29-wrong",
+    "claim": "After a secondary limit, wait one minute and retry, whatever the headers say."
+   },
+   {
+    "key": "22-correct",
+    "claim": "Some REST API endpoints have a point cost that GitHub does not publish."
+   },
+   {
+    "key": "1-correct",
+    "claim": "Unauthenticated REST API requests have a primary rate limit of 60 requests per hour."
+   },
+   {
+    "key": "25-correct",
+    "claim": "If the response headers and GET /rate_limit disagree, rely on the response headers."
+   },
+   {
+    "key": "24-correct",
+    "claim": "The remaining count can go up between two responses in the same window, because requests are processed in several regions."
+   },
+   {
+    "key": "8-wrong",
+    "claim": "For a GitHub App installation, the rate limit keeps growing with the number of repositories and users, with no upper limit."
+   },
+   {
+    "key": "12-wrong",
+    "claim": "You can have 100 concurrent requests on the REST API and another 100 on the GraphQL API."
+   },
+   {
+    "key": "13-correct",
+    "claim": "The secondary limit for REST API endpoints is 900 points per minute."
+   },
+   {
+    "key": "7-wrong",
+    "claim": "Every GitHub App installation receives another 50 requests per hour for each repository, whatever the number of repositories."
+   }
+  ]
+ },
+ {
+  "id": "b03",
+  "source": "github-rest-limits",
+  "claims": [
+   {
+    "key": "27-wrong",
+    "claim": "A REST request over the primary rate limit always gets a 429 response."
+   },
+   {
+    "key": "6-correct",
+    "claim": "The Git LFS batch API processes 100 objects per request by default."
+   },
+   {
+    "key": "19-wrong",
+    "claim": "The secondary rate limits are fixed, and GitHub announces any change in advance."
+   },
+   {
+    "key": "26-correct",
+    "claim": "You cannot check the status of your secondary rate limit."
+   },
+   {
+    "key": "10-wrong",
+    "claim": "Each GitHub App user access token has its own 5,000 requests per hour, apart from the user's personal access tokens."
+   },
+   {
+    "key": "21-correct",
+    "claim": "Most REST API POST, PATCH, PUT and DELETE requests cost 5 points."
+   },
+   {
+    "key": "28-correct",
+    "claim": "An integration that keeps making requests while rate limited may be banned."
+   },
+   {
+    "key": "3-wrong",
+    "claim": "Requests made on anyone's behalf by an OAuth app owned by a GitHub Enterprise Cloud organization get 15,000 requests per hour."
+   },
+   {
+    "key": "5-wrong",
+    "claim": "Git LFS access has a separate limit of 3,000 requests per hour for authenticated requests."
+   },
+   {
+    "key": "15-wrong",
+    "claim": "The total response time of your requests is the exact CPU time counted against you."
+   },
+   {
+    "key": "23-correct",
+    "claim": "Calling GET /rate_limit does not use the primary rate limit, but it can count against the secondary one."
+   },
+   {
+    "key": "17-correct",
+    "claim": "Content created by hand on the GitHub website counts towards the content creation limits."
+   },
+   {
+    "key": "4-correct",
+    "claim": "Requests made by an app with a higher limit also use up the budget of your lower-limit personal access tokens."
+   },
+   {
+    "key": "20-wrong",
+    "claim": "If you respect all the published numbers, you will never hit a secondary rate limit."
+   }
+  ]
+ },
+ {
+  "id": "b04",
+  "source": "github-rest-limits",
+  "claims": [
+   {
+    "key": "27-correct",
+    "claim": "A REST request over the primary rate limit gets a 403 or a 429 response."
+   },
+   {
+    "key": "5-correct",
+    "claim": "Git LFS access has a separate limit of 3,000 requests per minute for authenticated requests."
+   },
+   {
+    "key": "23-wrong",
+    "claim": "Calling GET /rate_limit does not count against any rate limit."
+   },
+   {
+    "key": "4-wrong",
+    "claim": "An app with a higher limit has its own budget, so its requests do not affect your personal access tokens."
+   },
+   {
+    "key": "6-wrong",
+    "claim": "The Git LFS batch API processes one object per request, so 3,000 requests move 3,000 objects."
+   },
+   {
+    "key": "3-correct",
+    "claim": "Requests made on your behalf by an OAuth app owned by a GitHub Enterprise Cloud organization get 15,000 requests per hour if you are a member of that organization."
+   },
+   {
+    "key": "28-wrong",
+    "claim": "An integration that keeps making requests while rate limited only gets more error responses."
+   },
+   {
+    "key": "21-wrong",
+    "claim": "All REST API requests, reading or writing, cost 1 point."
+   },
+   {
+    "key": "15-correct",
+    "claim": "The total response time of your requests gives a rough estimate of the CPU time they use."
+   },
+   {
+    "key": "20-correct",
+    "claim": "A request can hit a secondary rate limit for a reason that GitHub does not disclose."
+   },
+   {
+    "key": "17-wrong",
+    "claim": "Only content created through the APIs counts towards the content creation limits."
+   },
+   {
+    "key": "26-wrong",
+    "claim": "You can check the status of the primary and the secondary rate limits in the x-ratelimit headers."
+   },
+   {
+    "key": "19-correct",
+    "claim": "GitHub may change the secondary rate limits without notice."
+   },
+   {
+    "key": "10-correct",
+    "claim": "Requests made with a GitHub App user access token share one limit with the requests the same user makes with a personal access token."
+   }
+  ]
+ },
+ {
+  "id": "b05",
+  "source": "github-search",
+  "claims": [
+   {
+    "key": "37-correct",
+    "claim": "A query that runs out of time returns the matches found so far, with incomplete_results set to true."
+   },
+   {
+    "key": "40-wrong",
+    "claim": "Results are always sorted by best match, and the order cannot be changed."
+   },
+   {
+    "key": "38-correct",
+    "claim": "A search that times out may still have found everything."
+   },
+   {
+    "key": "39-wrong",
+    "claim": "If a search asks for several repositories and you can access only some, an error lists the ones left out."
+   },
+   {
+    "key": "31-correct",
+    "claim": "Code search is limited to 10 requests per minute."
+   },
+   {
+    "key": "34-correct",
+    "claim": "A search query may have up to 256 characters, without counting operators and qualifiers."
+   },
+   {
+    "key": "30-correct",
+    "claim": "Authenticated requests can make up to 30 search requests per minute, except for code search."
+   },
+   {
+    "key": "33-wrong",
+    "claim": "A search returns all the matches if you read every page."
+   },
+   {
+    "key": "35-correct",
+    "claim": "A query with more than five AND, OR or NOT operators is rejected."
+   },
+   {
+    "key": "32-wrong",
+    "claim": "Code search works without authentication, with a lower limit."
+   },
+   {
+    "key": "36-wrong",
+    "claim": "A query searches through all the repositories that match its filters."
+   },
+   {
+    "key": "41-wrong",
+    "claim": "A query for resources you cannot access fails with a 404 error."
+   }
+  ]
+ },
+ {
+  "id": "b06",
+  "source": "github-search",
+  "claims": [
+   {
+    "key": "30-wrong",
+    "claim": "Authenticated requests can make up to 30 requests per minute on every search endpoint, code search included."
+   },
+   {
+    "key": "37-wrong",
+    "claim": "A query that runs out of time returns an error and no results."
+   },
+   {
+    "key": "33-correct",
+    "claim": "A search returns at most 1,000 results."
+   },
+   {
+    "key": "32-correct",
+    "claim": "Code search requires authentication."
+   },
+   {
+    "key": "31-wrong",
+    "claim": "Code search is limited to 30 requests per minute."
+   },
+   {
+    "key": "39-correct",
+    "claim": "If a search asks for several repositories and you can access only some, the others are left out without an error message."
+   },
+   {
+    "key": "40-correct",
+    "claim": "Results are sorted by best match unless you ask for another order."
+   },
+   {
+    "key": "35-wrong",
+    "claim": "A query may have five AND, five OR and five NOT operators."
+   },
+   {
+    "key": "36-correct",
+    "claim": "A query searches through at most 4,000 repositories that match its filters."
+   },
+   {
+    "key": "41-correct",
+    "claim": "A query for resources you cannot access fails with a 422 error."
+   },
+   {
+    "key": "38-wrong",
+    "claim": "A search that times out has always missed some results."
+   },
+   {
+    "key": "34-wrong",
+    "claim": "A search query may have up to 256 characters, counting operators and qualifiers."
+   }
+  ]
+ },
+ {
+  "id": "b07",
+  "source": "github-graphql-limits",
+  "claims": [
+   {
+    "key": "50-wrong",
+    "claim": "A GraphQL request over the primary limit returns status 403 or 429."
+   },
+   {
+    "key": "58-correct",
+    "claim": "One GraphQL call can request at most 500,000 nodes in total."
+   },
+   {
+    "key": "54-wrong",
+    "claim": "The points of the secondary limit are the same ones calculated for the primary limit."
+   },
+   {
+    "key": "46-wrong",
+    "claim": "To check the GraphQL limit, querying the rateLimit object is preferred to the response headers."
+   },
+   {
+    "key": "57-correct",
+    "claim": "The first and last arguments accept values from 1 to 100."
+   },
+   {
+    "key": "53-correct",
+    "claim": "A GraphQL request with mutations costs 5 points for the secondary limit."
+   },
+   {
+    "key": "52-wrong",
+    "claim": "The GraphQL endpoint allows up to 900 points per minute under the secondary limits."
+   },
+   {
+    "key": "43-wrong",
+    "claim": "GraphQL requests made for a user by a GitHub App owned by a GitHub Enterprise Cloud organization have a limit of 15,000 points per hour."
+   },
+   {
+    "key": "44-correct",
+    "claim": "The hourly limit of an OAuth app itself applies when it uses its client ID and secret to request public data."
+   },
+   {
+    "key": "51-wrong",
+    "claim": "A GraphQL request over a secondary limit always returns status 403, so checking the status is enough."
+   },
+   {
+    "key": "49-correct",
+    "claim": "The point value calculated before sending a query is approximate."
+   },
+   {
+    "key": "45-wrong",
+    "claim": "The formula for calculating GraphQL points is guaranteed to stay the same."
+   },
+   {
+    "key": "47-correct",
+    "claim": "The point value of a query is the number of requests divided by 100, rounded to the nearest whole number."
+   },
+   {
+    "key": "56-correct",
+    "claim": "Every GraphQL connection needs a first or a last argument."
+   },
+   {
+    "key": "42-wrong",
+    "claim": "The GraphQL primary limit for a user is 5,000 queries per hour."
+   },
+   {
+    "key": "55-correct",
+    "claim": "To stay under the limit, pause at least 1 second between requests that change data."
+   },
+   {
+    "key": "48-correct",
+    "claim": "Every GraphQL call costs at least 1 point."
+   }
+  ]
+ },
+ {
+  "id": "b08",
+  "source": "github-graphql-limits",
+  "claims": [
+   {
+    "key": "52-correct",
+    "claim": "The GraphQL endpoint allows up to 2,000 points per minute under the secondary limits."
+   },
+   {
+    "key": "43-correct",
+    "claim": "GraphQL requests made for a user by a GitHub App owned by a GitHub Enterprise Cloud organization have a limit of 10,000 points per hour."
+   },
+   {
+    "key": "49-wrong",
+    "claim": "The point value calculated before sending a query is always exactly what will be charged."
+   },
+   {
+    "key": "51-correct",
+    "claim": "A GraphQL request over a secondary limit returns status 200 or 403."
+   },
+   {
+    "key": "50-correct",
+    "claim": "A GraphQL request over the primary limit still returns status 200, with an error message."
+   },
+   {
+    "key": "48-wrong",
+    "claim": "A small GraphQL call that needs fewer than 50 requests costs 0 points."
+   },
+   {
+    "key": "44-wrong",
+    "claim": "The hourly limit of an OAuth app itself applies to every request the app makes, also with user tokens."
+   },
+   {
+    "key": "56-wrong",
+    "claim": "The first and last arguments are optional; without them the API returns 100 items."
+   },
+   {
+    "key": "57-wrong",
+    "claim": "The first and last arguments accept values from 1 to 1,000."
+   },
+   {
+    "key": "47-wrong",
+    "claim": "The point value of a query is the number of requests it needs, one point for each."
+   },
+   {
+    "key": "46-correct",
+    "claim": "To check the GraphQL limit, the response headers are preferred to querying the rateLimit object."
+   },
+   {
+    "key": "55-wrong",
+    "claim": "To stay under the limit, pause at least 1 minute between requests that change data."
+   },
+   {
+    "key": "58-wrong",
+    "claim": "One GraphQL call can request at most 500,000 nodes on each connection."
+   },
+   {
+    "key": "54-correct",
+    "claim": "The points of the secondary limit are calculated separately from those of the primary limit."
+   },
+   {
+    "key": "42-correct",
+    "claim": "The GraphQL primary limit for a user is 5,000 points per hour."
+   },
+   {
+    "key": "45-correct",
+    "claim": "The formula for calculating GraphQL points may change."
+   },
+   {
+    "key": "53-wrong",
+    "claim": "A GraphQL request costs 1 point for the secondary limit, with or without mutations."
+   }
+  ]
+ },
+ {
+  "id": "b09",
+  "source": "github-actions-limits",
+  "claims": [
+   {
+    "key": "69-correct",
+    "claim": "A job for a self-hosted runner is cancelled after 24 hours in the queue."
+   },
+   {
+    "key": "60-wrong",
+    "claim": "A workflow may wait up to 35 days for environment approvals."
+   },
+   {
+    "key": "72-wrong",
+    "claim": "A repository can run up to 200 cache delete operations per minute."
+   },
+   {
+    "key": "59-wrong",
+    "claim": "A workflow run is cancelled after 35 days of execution, without counting waiting and approval time."
+   },
+   {
+    "key": "71-wrong",
+    "claim": "A repository can upload up to 1,500 cache entries per minute."
+   },
+   {
+    "key": "79-correct",
+    "claim": "The Actions limits may change."
+   },
+   {
+    "key": "78-correct",
+    "claim": "GitHub-hosted runners are subject to the Docker Hub rate limit when they pull private images."
+   },
+   {
+    "key": "73-correct",
+    "claim": "The Team plan allows 60 concurrent jobs on standard GitHub-hosted runners."
+   },
+   {
+    "key": "74-correct",
+    "claim": "The limit for concurrent macOS jobs is shared by standard and larger runners."
+   },
+   {
+    "key": "64-correct",
+    "claim": "A repository is limited to 1,500 workflow trigger events per 10 seconds."
+   },
+   {
+    "key": "70-wrong",
+    "claim": "The concurrency limit of every larger runner is 1,000."
+   }
+  ]
+ },
+ {
+  "id": "b10",
+  "source": "github-actions-limits",
+  "claims": [
+   {
+    "key": "71-correct",
+    "claim": "A repository can download up to 1,500 cache entries per minute."
+   },
+   {
+    "key": "73-wrong",
+    "claim": "The Team plan allows 40 concurrent jobs on standard GitHub-hosted runners."
+   },
+   {
+    "key": "70-correct",
+    "claim": "The concurrency limit of a larger runner is normally 1,000 for Linux CPU runners, but varies by type."
+   },
+   {
+    "key": "69-wrong",
+    "claim": "A job for a self-hosted runner stays in the queue until a runner is free, however long it takes."
+   },
+   {
+    "key": "60-correct",
+    "claim": "A workflow may wait up to 30 days for environment approvals."
+   },
+   {
+    "key": "64-wrong",
+    "claim": "An organization is limited to 1,500 workflow trigger events per 10 seconds, over all its repositories."
+   },
+   {
+    "key": "72-correct",
+    "claim": "A repository can run up to 400 cache delete operations per minute."
+   },
+   {
+    "key": "78-wrong",
+    "claim": "GitHub-hosted runners are never subject to the Docker Hub rate limit."
+   },
+   {
+    "key": "59-correct",
+    "claim": "A workflow run is cancelled after 35 days, waiting and approval time included."
+   },
+   {
+    "key": "79-wrong",
+    "claim": "The Actions limits are part of the contract and do not change."
+   },
+   {
+    "key": "74-wrong",
+    "claim": "Standard runners and larger runners each have their own limit for concurrent macOS jobs."
+   }
+  ]
+ },
+ {
+  "id": "b11",
+  "source": "github-actions-limits",
+  "claims": [
+   {
+    "key": "68-wrong",
+    "claim": "A job on a GitHub-hosted runner can run for up to 24 hours."
+   },
+   {
+    "key": "65-wrong",
+    "claim": "Over 500 queued workflow runs in 10 seconds, the extra runs wait and start later."
+   },
+   {
+    "key": "66-correct",
+    "claim": "For the queue limit, a run that uses 30 reusable workflows counts as one."
+   },
+   {
+    "key": "77-correct",
+    "claim": "The GitHub Pro plan includes 1 GB of artifact storage."
+   },
+   {
+    "key": "67-correct",
+    "claim": "A job on a self-hosted runner can run for up to 5 days."
+   },
+   {
+    "key": "63-correct",
+    "claim": "A workflow file over 500 KB does not start runs."
+   },
+   {
+    "key": "76-wrong",
+    "claim": "Runners can use every IP address of an Azure subnet."
+   },
+   {
+    "key": "61-wrong",
+    "claim": "The limit of 256 jobs per matrix applies only to GitHub-hosted runners."
+   },
+   {
+    "key": "62-correct",
+    "claim": "A workflow run can be re-run 50 times, counting partial re-runs."
+   },
+   {
+    "key": "75-wrong",
+    "claim": "macOS jobs start as fast as the other jobs, whatever the demand."
+   }
+  ]
+ },
+ {
+  "id": "b12",
+  "source": "github-actions-limits",
+  "claims": [
+   {
+    "key": "75-correct",
+    "claim": "macOS jobs may take longer to start when demand is high."
+   },
+   {
+    "key": "66-wrong",
+    "claim": "For the queue limit, a run that uses 30 reusable workflows counts as 30."
+   },
+   {
+    "key": "65-correct",
+    "claim": "Over 500 queued workflow runs in 10 seconds, the extra runs are blocked and not queued."
+   },
+   {
+    "key": "76-correct",
+    "claim": "Azure reserves 5 IP addresses in every subnet, so runners cannot use all of them."
+   },
+   {
+    "key": "61-correct",
+    "claim": "The limit of 256 jobs per matrix also applies to self-hosted runners."
+   },
+   {
+    "key": "67-wrong",
+    "claim": "A job on a self-hosted runner can run for up to 6 hours."
+   },
+   {
+    "key": "62-wrong",
+    "claim": "A workflow run can be fully re-run 50 times; re-runs of only some jobs do not count."
+   },
+   {
+    "key": "68-correct",
+    "claim": "A job on a GitHub-hosted runner can run for up to 6 hours."
+   },
+   {
+    "key": "63-wrong",
+    "claim": "A workflow file over 500 KB starts runs with a warning."
+   },
+   {
+    "key": "77-wrong",
+    "claim": "The GitHub Pro plan includes 2 GB of artifact storage."
+   }
+  ]
+ },
+ {
+  "id": "b13",
+  "source": "k8s-cronjob",
+  "claims": [
+   {
+    "key": "95-wrong",
+    "claim": "After more than 100 missed schedules, the CronJob stops and starts no Job."
+   },
+   {
+    "key": "91-correct",
+    "claim": "Without a time zone, the schedule follows the local time zone of the kube-controller-manager."
+   },
+   {
+    "key": "80-wrong",
+    "claim": "A CronJob creates a Job exactly once for each scheduled time."
+   },
+   {
+    "key": "94-correct",
+    "claim": "With startingDeadlineSeconds under 10 seconds, the CronJob may not be scheduled."
+   },
+   {
+    "key": "81-correct",
+    "claim": "For one scheduled time, a CronJob may create two Jobs or none."
+   },
+   {
+    "key": "86-wrong",
+    "claim": "With the Forbid policy, a new run takes the place of the one still running."
+   },
+   {
+    "key": "87-correct",
+    "claim": "The concurrency policy covers only the Jobs of the same CronJob."
+   },
+   {
+    "key": "83-wrong",
+    "claim": "startingDeadlineSeconds limits how long a Job may run after it starts."
+   },
+   {
+    "key": "90-correct",
+    "claim": "A CronJob keeps 3 successful finished Jobs by default."
+   },
+   {
+    "key": "85-correct",
+    "claim": "By default, a CronJob lets its Jobs run at the same time."
+   },
+   {
+    "key": "93-wrong",
+    "claim": "Changes to a CronJob also apply to the Jobs that are already running."
+   },
+   {
+    "key": "88-wrong",
+    "claim": "Suspending a CronJob also stops the Jobs that have already started."
+   },
+   {
+    "key": "82-wrong",
+    "claim": "A CronJob name can have at most 63 characters."
+   },
+   {
+    "key": "89-wrong",
+    "claim": "When a CronJob without a starting deadline is unsuspended, nothing runs until the next scheduled time."
+   },
+   {
+    "key": "84-correct",
+    "claim": "Without startingDeadlineSeconds, a late Job has no deadline for starting."
+   },
+   {
+    "key": "92-correct",
+    "claim": "Setting the time zone with TZ or CRON_TZ inside the schedule is not officially supported."
+   }
+  ]
+ },
+ {
+  "id": "b14",
+  "source": "k8s-cronjob",
+  "claims": [
+   {
+    "key": "87-wrong",
+    "claim": "The concurrency policy covers all the CronJobs in a namespace."
+   },
+   {
+    "key": "94-wrong",
+    "claim": "startingDeadlineSeconds can safely be set to 5 seconds."
+   },
+   {
+    "key": "82-correct",
+    "claim": "A CronJob name can have at most 52 characters."
+   },
+   {
+    "key": "91-wrong",
+    "claim": "Without a time zone, the schedule follows UTC."
+   },
+   {
+    "key": "92-wrong",
+    "claim": "The time zone can be set with CRON_TZ inside the schedule field."
+   },
+   {
+    "key": "81-wrong",
+    "claim": "Kubernetes guarantees that a scheduled time never creates two Jobs."
+   },
+   {
+    "key": "85-wrong",
+    "claim": "By default, a CronJob does not start a new Job while the previous one is running."
+   },
+   {
+    "key": "80-correct",
+    "claim": "A CronJob creates a Job approximately once for each scheduled time."
+   },
+   {
+    "key": "84-wrong",
+    "claim": "Without startingDeadlineSeconds, a Job that is more than 100 seconds late is skipped."
+   },
+   {
+    "key": "93-correct",
+    "claim": "Changes to a CronJob apply to Jobs that start after the change."
+   },
+   {
+    "key": "83-correct",
+    "claim": "startingDeadlineSeconds limits how late a Job may start after its scheduled time."
+   },
+   {
+    "key": "86-correct",
+    "claim": "With the Replace policy, a new run takes the place of the one still running."
+   },
+   {
+    "key": "95-correct",
+    "claim": "After more than 100 missed schedules, a warning is recorded and one Job still starts, for the most recent one."
+   },
+   {
+    "key": "88-correct",
+    "claim": "Suspending a CronJob does not touch the Jobs that have already started."
+   },
+   {
+    "key": "89-correct",
+    "claim": "When a CronJob without a starting deadline is unsuspended, a Job for the most recent missed time starts at once."
+   },
+   {
+    "key": "90-wrong",
+    "claim": "A CronJob keeps 1 successful finished Job by default."
+   }
+  ]
+ },
+ {
+  "id": "b15",
+  "source": "k8s-ttl",
+  "claims": [
+   {
+    "key": "96-wrong",
+    "claim": "The TTL-after-finished controller works for Jobs, Pods and Deployments."
+   },
+   {
+    "key": "100-correct",
+    "claim": "Clock differences in the cluster may make the cleanup happen at the wrong time."
+   },
+   {
+    "key": "97-correct",
+    "claim": "The TTL cleanup covers both completed and failed Jobs."
+   },
+   {
+    "key": "98-correct",
+    "claim": "When the TTL controller removes a Job, its dependent objects are deleted too."
+   },
+   {
+    "key": "99-wrong",
+    "claim": "If the API accepts an extension of the TTL after it has expired, the Job is kept."
+   }
+  ]
+ },
+ {
+  "id": "b16",
+  "source": "k8s-ttl",
+  "claims": [
+   {
+    "key": "96-correct",
+    "claim": "The TTL-after-finished controller works only for Jobs."
+   },
+   {
+    "key": "97-wrong",
+    "claim": "The TTL cleanup covers completed Jobs and leaves the failed ones for inspection."
+   },
+   {
+    "key": "98-wrong",
+    "claim": "When the TTL controller removes a Job, its Pods are kept."
+   },
+   {
+    "key": "99-correct",
+    "claim": "Extending the TTL after it has expired does not guarantee that the Job is kept."
+   },
+   {
+    "key": "100-wrong",
+    "claim": "The TTL cleanup is not affected by clock differences in the cluster."
+   }
+  ]
+ }
+]

@@ -1,0 +1,44 @@
+{
+ "github-rest-limits": {
+  "title": "Rate limits for the REST API",
+  "url": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+  "repo": "github/docs",
+  "commit": "4810584fb4e8cbac9a162cda0bdcad0b35de0dea",
+  "licence": "CC BY 4.0"
+ },
+ "github-search": {
+  "title": "REST API endpoints for search",
+  "url": "https://docs.github.com/en/rest/search/search",
+  "repo": "github/docs",
+  "commit": "4810584fb4e8cbac9a162cda0bdcad0b35de0dea",
+  "licence": "CC BY 4.0"
+ },
+ "github-graphql-limits": {
+  "title": "Rate limits and query limits for the GraphQL API",
+  "url": "https://docs.github.com/en/graphql/overview/rate-limits-and-query-limits-for-the-graphql-api",
+  "repo": "github/docs",
+  "commit": "4810584fb4e8cbac9a162cda0bdcad0b35de0dea",
+  "licence": "CC BY 4.0"
+ },
+ "github-actions-limits": {
+  "title": "Actions limits",
+  "url": "https://docs.github.com/en/actions/reference/limits",
+  "repo": "github/docs",
+  "commit": "4810584fb4e8cbac9a162cda0bdcad0b35de0dea",
+  "licence": "CC BY 4.0"
+ },
+ "k8s-cronjob": {
+  "title": "CronJob",
+  "url": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/",
+  "repo": "kubernetes/website",
+  "commit": "0efa660f0f281d34ef268eb54c2d8bd5d333a4dd",
+  "licence": "CC BY 4.0"
+ },
+ "k8s-ttl": {
+  "title": "Automatic Cleanup for Finished Jobs",
+  "url": "https://kubernetes.io/docs/concepts/workloads/controllers/ttlafterfinished/",
+  "repo": "kubernetes/website",
+  "commit": "0efa660f0f281d34ef268eb54c2d8bd5d333a4dd",
+  "licence": "CC BY 4.0"
+ }
+}

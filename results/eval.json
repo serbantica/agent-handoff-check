@@ -5,18 +5,40 @@
  "inputs": {
   "claims": 200,
   "sources": 6,
-  "run": null,
+  "run": {
+   "wrong": 100,
+   "correct": 100,
+   "wrong_confirmed": 0,
+   "plain_passed": 0,
+   "plain_stopped_correct": 0,
+   "stops": {
+    "relaxed": 0,
+    "balanced": 0,
+    "strict": 22
+   },
+   "false_confirmed_quotes": 0,
+   "missed_by_type": {},
+   "missing_answers": 0,
+   "model": "claude-sonnet-5-6",
+   "effort": "medium",
+   "date": "2026-12-26",
+   "usage": {
+    "input": 165314,
+    "output": 41139
+   }
+  },
   "other_runs": []
  },
  "criteria": {
   "C1": {
-   "pass": null,
-   "value": "not measured yet: needs a recorded run with a real model",
-   "threshold": "at most 2 of 100 planted wrong claims confirmed"
+   "pass": true,
+   "value": "0 of 100 wrong claims confirmed",
+   "threshold": "at most 2 of 100 planted wrong claims confirmed",
+   "by_type": {}
   },
   "C2": {
-   "pass": null,
-   "value": "not measured yet: needs a recorded run with a real model",
+   "pass": false,
+   "value": "22 of 100 correct claims stopped on strict, 0 on balanced (about 95% and 0% of 12-claim briefs)",
    "threshold": "at most 5 of 100 correct claims stopped on strict, 1 of 100 on balanced"
   },
   "C3": {
@@ -192,9 +214,10 @@
    ]
   },
   "C5": {
-   "pass": null,
-   "value": "not measured yet: needs a recorded run with a real model",
-   "threshold": "at most half of the errors that pass when the same model is simply asked to check"
+   "pass": false,
+   "value": "0 errors pass with the skill, 0 with a simple request",
+   "threshold": "at most half of the errors that pass when the same model is simply asked to check",
+   "note": "the simple request rejects 0 correct claims"
   }
  }
 }

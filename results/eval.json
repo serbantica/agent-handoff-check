@@ -6,7 +6,30 @@
   "claims": 200,
   "sources": 6,
   "run": null,
-  "other_runs": []
+  "other_runs": [
+   {
+    "wrong": 100,
+    "correct": 100,
+    "wrong_confirmed": 0,
+    "plain_passed": 0,
+    "plain_stopped_correct": 0,
+    "stops": {
+     "relaxed": 0,
+     "balanced": 0,
+     "strict": 11
+    },
+    "false_confirmed_quotes": 0,
+    "missed_by_type": {},
+    "missing_answers": 0,
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "date": "2026-12-26",
+    "usage": {
+     "input": 164306,
+     "output": 53207
+    }
+   }
+  ]
  },
  "criteria": {
   "C1": {

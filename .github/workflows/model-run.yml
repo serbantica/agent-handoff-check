@@ -1,7 +1,7 @@
 name: real model run
 
-# Started by hand only. Sends every brief twice (simple request, skill) as one Message Batch, using the
-# ANTHROPIC_API_KEY repository secret, and pushes the record to a new branch for a pull request.
+# Started by hand only. Runs the second test: every brief is checked twice (simple request, skill) by a model that
+# searches and reads the documentation set. Uses the ANTHROPIC_API_KEY repository secret, stops at the budget, and pushes the record to a new branch for a pull request.
 # CI and the site build never call a model: they score the committed record.
 
 on:
@@ -12,6 +12,14 @@ on:
         type: choice
         options: [claude-sonnet-5-6, claude-haiku-5-5]
         default: claude-sonnet-5-6
+        required: true
+      max_usd:
+        description: Stop at this cost, in USD
+        default: "1"
+        required: true
+      briefs:
+        description: Only the first N briefs (a trial, never scored); 0 for all 20
+        default: "0"
         required: true
 
 permissions:
@@ -34,9 +42,11 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MODEL: ${{ inputs.model }}
+          MAX_USD: ${{ inputs.max_usd }}
+          BRIEFS: ${{ inputs.briefs }}
         run: |
           test -n "$ANTHROPIC_API_KEY" || { echo "::error::Add the repository secret ANTHROPIC_API_KEY first."; exit 1; }
-          python3 scripts/record_run.py --model "$MODEL"
+          python3 scripts/record_docs_run.py --model "$MODEL" --max-usd "$MAX_USD" --briefs "$BRIEFS"
       - name: Score it (no model call)
         run: |
           npm run -s test

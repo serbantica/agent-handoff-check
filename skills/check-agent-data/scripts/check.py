@@ -171,7 +171,17 @@ def passages(sources):
     return out
 
 
-def find(index, words, top=12, width=700):
+def cut(text, q, width):
+    """A long passage is cut around the sentence that holds most of the words, never only at its start."""
+    if len(text) <= width:
+        return text
+    starts = [0] + [m.end() for m in re.finditer(r"[.!?:]\s+|\n", text)]
+    best = max(zip(starts, starts[1:] + [len(text)]), key=lambda s: len(q & set(terms(text[s[0]:s[1]]))))
+    a = max(0, min(best[0] - width // 3, len(text) - width))
+    return ("[cut] " if a else "") + text[a:a + width] + (" [cut]" if a + width < len(text) else "")
+
+
+def find(index, words, top=10, width=700):
     """BM25, the usual ranking of search engines, over paragraphs."""
     n, q = len(index), set(terms(words))
     avg = sum(len(t) for _, _, t in index) / max(n, 1)
@@ -183,7 +193,7 @@ def find(index, words, top=12, width=700):
             hits.append((score, name, text))
     hits.sort(key=lambda h: (-h[0], h[1]))
     return {"searched_sources": len({x[0] for x in index}), "matches": len(hits), "shown": min(top, len(hits)),
-            "passages": [{"source": s, "text": t if len(t) <= width else t[:width] + " [passage cut]"} for _, s, t in hits[:top]]}
+            "passages": [{"source": s, "text": cut(t, q, width)} for _, s, t in hits[:top]]}
 
 
 def plain(s):

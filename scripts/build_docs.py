@@ -132,7 +132,7 @@ def main():
         (OUT / path).parent.mkdir(parents=True, exist_ok=True)
         (OUT / path).write_text(t, encoding="utf-8")
     commit = subprocess.run(["git", "-C", str(src), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
-    (ROOT / "data/docs-source.json").write_text(json.dumps({"repo": "github/docs", "commit": commit, "licence": "CC BY 4.0", "changes": "product renamed to an invented one; invented facts added; templates filled in", "pages": len(pages)}, indent=1) + "\n")
+    (ROOT / "data/docs-source.json").write_text(json.dumps({"repo": "github/docs", "commit": commit, "licence": "CC BY 4.0", "changes": "product renamed to an invented one; sentences with limits removed; 250 invented sentences added; templates filled in", "pages": len(pages)}, indent=1) + "\n")
     print(len(pages), "pages,", sum(len(t.split()) for t in pages.values()), "words")
 
 

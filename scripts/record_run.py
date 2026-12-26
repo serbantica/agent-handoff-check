@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The paid part of the first test (one page): the same model checks every brief twice, once with a plain request and once with the skill.
-One Message Batch (half price). Writes runs/<model>.json. CI and the site build never call a model.
+"""The paid part of the first test (one page, the first version of the skill, kept in data/first-test): the same model checks every brief twice, once with a plain request and once with the skill.
+One Message Batch (half price). Writes runs/first-test/<model>.json. CI and the site build never call a model.
 
   record_run.py --model claude-sonnet-5-6 [--dry-run]
 """
@@ -15,8 +15,7 @@ ROOT = pathlib.Path(__file__).parent.parent
 PLAIN = """An agent wrote the brief below from the source below. Before the brief goes to the next agent, check it against the source.
 For each claim, say whether it is correct according to the source."""
 SKILL = """Follow the skill below. Steps 1 and 2 are done: the claims are listed, and the source was saved in full and is given below.
-It is the only source, so step 4 means reading all of it. Do steps 3 to 6 and return the content of verdicts.json; leave
-quote2 and source2 empty when one passage is enough. The script runs after you.
+Do steps 3, 4 and 5 and return the content of verdicts.json. The script runs after you.
 
 <skill>
 {skill}
@@ -30,12 +29,12 @@ def schema(props):
 
 FORMATS = {
     "plain": schema({"correct": {"type": "boolean"}}),
-    "skill": schema({"verdict": {"type": "string", "enum": ["confirmed", "partly", "not_found", "contradicted", "not_verifiable"]}, "quote": {"type": "string"}, "quote2": {"type": "string"}, "source2": {"type": "string"}, "missing": {"type": "string"}}),
+    "skill": schema({"verdict": {"type": "string", "enum": ["confirmed", "partly", "not_found", "contradicted", "not_verifiable"]}, "quote": {"type": "string"}, "missing": {"type": "string"}}),
 }
 
 
 def prompts():
-    skill = (ROOT / "skills/check-agent-data/SKILL.md").read_text(encoding="utf-8")
+    skill = (ROOT / "data/first-test/SKILL.md").read_text(encoding="utf-8")
     out = {}
     for b in json.loads((ROOT / "data/briefs.json").read_text(encoding="utf-8")):
         source = (ROOT / f"data/sources/{b['source']}.md").read_text(encoding="utf-8")
@@ -83,8 +82,8 @@ def main():
         except (ValueError, KeyError, StopIteration) as e:
             errors[r.custom_id] = str(e)
     record = {"model": o.model, "effort": o.effort, "date": dt.date.today().isoformat(), "fingerprint": fingerprint(), "usage": usage, "errors": errors, "answers": dict(sorted(answers.items()))}
-    (ROOT / "runs").mkdir(exist_ok=True)
-    (ROOT / f"runs/{o.model}.json").write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (ROOT / "runs/first-test").mkdir(parents=True, exist_ok=True)
+    (ROOT / f"runs/first-test/{o.model}.json").write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(len(answers), "answers,", len(errors), "errors, usage", usage)
 
 

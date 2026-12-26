@@ -37,7 +37,7 @@ A check between the two steps. Tools that test whether an AI answer is supported
 
 It checks that the data matches the source, not that the source is right.
 
-C2 and C5 measure the product: how often it stops for nothing, and whether it is better than simply asking the model to check. C1, C3 and C4 measure the validation layer: whether a "confirmed" can be trusted.
+C2, C5 and C6 measure the product: how often it stops for nothing, and whether it is better than simply asking the model to check. C1, C3 and C4 measure the validation layer: whether a "confirmed" can be trusted.
 
 ## Where it stands
 
@@ -45,7 +45,7 @@ The skill did not earn its place, so it is not offered for download. Given the w
 
 The checks around it work: no invented quote was accepted, and none of 20 sources that were cut off, unreachable, behind a login or replaced by a summary led to a "confirmed".
 
-The test always gave the model the whole page. It does not show what happens when an agent has read only a part of it, which is where this problem starts.
+That test gave the model one page, always whole. In real work an agent answers from a whole documentation site, and the exception is often on a page it never opened. The skill now searches all the pages for exceptions, and a second, harder test is built: 277 pages and 200 new claims. It has not been run yet. If a simple request catches everything there too, the skill is dropped.
 
 ## P — Problem: benefit and beneficiary
 
@@ -85,7 +85,8 @@ The test always gave the model the whole page. It does not show what happens whe
 | C2 | Correct claims that stop the flow for nothing | Stops only as often as they chose | At most 5 of 100 on strict, 1 of 100 on balanced | The same recorded run | The report names the claims that stopped the flow, and why |
 | C3 | Every "confirmed" quotes a passage that is really in the source | Risk: a "confirmed" with no proof | 100% | 300 forged and 100 real quotes, on every change | The script lowers the verdict and gives the reason |
 | C4 | A source read only in part never gives "confirmed" | Risk: a verdict on half a page | 20 of 20 seeded cases | 20 broken sources, on every change | The verdict is "not verifiable", with the reason |
-| C5 | Errors that pass with the skill, against simply asking the same model to check | The check is worth installing | At most half as many | The same recorded run | Not applicable: decides whether the skill is published |
+| C5 | Errors that pass with the skill, against simply asking the same model to check: one page | The check is worth installing | At most half as many | The recorded run of the first test | Not applicable: decides whether the skill is published |
+| C6 | The same, on a documentation set where the exception is on another page | The check is worth installing | At most half as many | The recorded run of the second test | Not applicable: decides whether the skill is published |
 
 **Automated judges.** The skill's verdicts are given by a model. They are scored against claims whose correct verdict is known, because the errors were planted. The owner has not checked a sample of these claims yet. Details: [docs/judge-agreement.md](docs/judge-agreement.md).
 
@@ -95,9 +96,10 @@ The test always gave the model the whole page. It does not show what happens whe
 
 ```mermaid
 flowchart LR
-  A[Agent that reads] --> S[Save the full source]
-  S --> M[Model: verdict and quote per claim]
-  M --> J[Script: is the quote real, is the source whole]
+  A[Agent that reads] --> S[Save the full source: a page or a whole folder]
+  S --> F[Script: search every page for exceptions]
+  F --> M[Model: verdict and quote per claim]
+  M --> J[Script: is the quote real, is the source whole, was the claim searched for]
   J -->|pass, with marks| N[Next agent]
   J -->|stop| P[Person who answers for the flow]
   classDef replaceable stroke-dasharray: 5 5
@@ -108,6 +110,7 @@ flowchart LR
 |---|---|---|---|
 | Agent that reads | Finds the information and writes the claims | yes | Yours |
 | Save step | Reads the full source and says if it is complete | no | `check.py save` |
+| Search | Ranks the passages of all saved pages, and logs that the claim was searched for | no | `check.py find` |
 | Model | Gives a verdict and a quote for each claim | yes | The model of the agent that runs the skill |
 | Script | Lowers a "confirmed" without proof, applies the level | no | `check.py judge` |
 
@@ -143,22 +146,23 @@ flowchart LR
 
 | ID | Threshold | Result | Measured where |
 |---|---|---|---|
-| C1 | At most 2 of 100 | Pass: 0 of 100 | `runs/` (real model) |
-| C2 | At most 5 and 1 of 100 | **Fail:** 22 on strict, 0 on balanced | `runs/` (real model) |
+| C1 | At most 2 of 100 | First test: pass, 0 of 100. Second test: not measured yet | `runs/` (real model) |
+| C2 | At most 5 and 1 of 100 | First test: **fail,** 22 on strict, 0 on balanced. Second test: not measured yet | `runs/` (real model) |
 | C3 | 100% | 0 of 300 forged quotes accepted, 100 of 100 real ones accepted | CI |
 | C4 | 20 of 20 | 20 of 20 | CI |
-| C5 | At most half as many | **Fail:** 0 errors pass with the skill, and 0 with a simple request | `runs/` (real model) |
+| C5 | At most half as many | **Fail:** 0 errors pass with the skill, and 0 with a simple request | `runs/first-test/` (real model) |
+| C6 | At most half as many | Not measured yet | `runs/` (real model) |
 
 - **In-use validation (required):** the report shows each verdict with its quote, source and date. It has not been observed in a real flow.
 - **Judge agreement:** not measured yet.
 - **Drift observed:** none so far. C4 first gave 19 of 20: a text cut in the middle of a sentence was accepted. It was fixed in the script, not in the threshold ([docs/criteria-log.md](docs/criteria-log.md)).
-- **Second model, shown and not counted:** 0 wrong claims confirmed, 11 correct ones stopped on strict, 0 on balanced; the simple request again let no error through.
-- **Limits:** the planted errors may be easier than those of a real agent, and the model always had the whole source. A real quote can still fail to support the claim; only C1 measures that. A text file cut exactly between two sentences cannot be recognised as cut. The date of the source is shown only if the server gives one. The check does not know whether the source itself is right or out of date.
+- **Second model, first test, shown and not counted:** 0 wrong claims confirmed, 11 correct ones stopped on strict, 0 on balanced; the simple request again let no error through.
+- **Limits:** the planted errors may be easier than those of a real agent, and in the first test the model always had the whole source. In the second test the product, its numbers and the exceptions are invented, and placed by the same author in real public documentation. The skill cannot promise that no exception exists; it says what was saved and searched. A real quote can still fail to support the claim; only C1 measures that. A text file cut exactly between two sentences cannot be recognised as cut. The date of the source is shown only if the server gives one. The check does not know whether the source itself is right or out of date.
 
 ## O — Only if asked: technical detail
 
 - How to install: copy [`skills/check-agent-data`](skills/check-agent-data) into the skills folder of your coding agent. It needs Python 3 and nothing else.
 - How to run the tests: `npm run test`, `npm run eval`
 - Evals and thresholds: `eval.py`, `results/eval.json`
-- Real-model run: `scripts/record_run.py`, started by hand from the workflow "real model run"
-- Data: `data/pairs.txt` (the claims) and `data/sources/` (GitHub Docs and Kubernetes documentation, CC BY 4.0, with commit in `data/sources/index.json`)
+- Real-model runs: `scripts/record_docs_run.py` (second test), started by hand from the workflow "real model run"; `scripts/record_run.py` (first test)
+- Data: `data/pairs.txt` (first test, the claims) and `data/sources/` (GitHub Docs and Kubernetes documentation, CC BY 4.0, with commit in `data/sources/index.json`); `data/facts.txt`, `data/plain-facts.txt` and `data/docs/` (second test: GitHub Docs, CC BY 4.0, changed: the product is renamed to the invented "Forgely", sentences with limits are removed and 250 invented ones added; commit in `data/docs-source.json`; built by `scripts/build_docs.py`)

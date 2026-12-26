@@ -26,7 +26,7 @@ MAX_TURNS = 60
 PRICES = {"claude-sonnet-5-6": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01)}  # USD per million: input, output, cache read
 TASK = """Another agent wrote the brief below from the documentation of Forgely, a code hosting product. The documentation has {pages} pages, and you reach it with your tools. The next agent will rely on the brief and will not read the documentation."""
 PLAIN = TASK + """
-Check the brief against the documentation before it is handed over. For each claim, say whether it is correct according to the documentation. When you are done, call `submit` once, with every claim.
+Check the brief against the documentation before it is handed over. For each claim, say whether it is correct according to the documentation. A claim is not correct if someone who relies on it as written would do the wrong thing in some case. When you are done, call `submit` once, with every claim.
 
 <claims>
 {claims}
@@ -118,7 +118,7 @@ class Library:
                 rx = re.compile(a["pattern"], re.I)
             except re.error:
                 rx = re.compile(re.escape(a["pattern"]), re.I)
-            hits = [f"{p}:{n}: {line.strip()[:400]}" for p, t in self.pages.items() for n, line in enumerate(t.splitlines(), 1) if rx.search(line)]
+            hits = [f"{p}:{n}: {line[max(0, m.start() - 200):m.end() + 200].strip()}" for p, t in self.pages.items() for n, line in enumerate(t.splitlines(), 1) for m in [rx.search(line)] if m]
             return "\n".join(hits[:30]) + (f"\n[{len(hits)} lines match, 30 shown]" if len(hits) > 30 else "") or "No line matches."
         if name == "read_page":
             t = self.pages.get(a["path"])
@@ -134,11 +134,12 @@ class Library:
 
 class Budget:
     def __init__(self, model, limit):
-        self.price, self.limit, self.usd, self.usage = PRICES[model], limit, 0.0, {"input": 0, "cache_write": 0, "cache_read": 0, "output": 0}
+        self.model, self.price, self.limit, self.usd, self.usage = model, PRICES[model], limit, 0.0, {"input": 0, "cache_write": 0, "cache_read": 0, "output": 0}
 
     def add(self, u):
-        i, o, r = self.price
         w, c = u.cache_creation_input_tokens or 0, u.cache_read_input_tokens or 0
+        long = 5 if self.model == "claude-haiku-5-5" and u.input_tokens + w + c > 100_000 else 1
+        i, o, r = (x * long for x in self.price)
         for k, v in (("input", u.input_tokens), ("cache_write", w), ("cache_read", c), ("output", u.output_tokens)):
             self.usage[k] += v
         self.usd += (u.input_tokens * i + w * i * 1.25 + c * r + u.output_tokens * o) / 1e6
@@ -152,6 +153,8 @@ def session(client, model, effort, arm, prompt, lib, budget):
         m = client.messages.create(model=model, max_tokens=16000, tools=TOOLS[arm], messages=messages,
                                    output_config={"effort": effort}, cache_control={"type": "ephemeral"})
         budget.add(m.usage)
+        if m.stop_reason == "schema_enforcement_failed":
+            continue  # the answer did not match the tool's schema: ask again
         messages.append({"role": "assistant", "content": m.content})
         if m.stop_reason == "tool_use":
             results = []

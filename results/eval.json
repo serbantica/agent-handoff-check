@@ -4,9 +4,55 @@
  "stage": "runnable",
  "inputs": {
   "claims": 200,
-  "sources": 6,
+  "pages": 277,
   "run": null,
-  "other_runs": []
+  "other_runs": [],
+  "first_test": [
+   {
+    "wrong": 100,
+    "correct": 100,
+    "wrong_confirmed": 0,
+    "plain_passed": 0,
+    "plain_stopped_correct": 0,
+    "stops": {
+     "relaxed": 0,
+     "balanced": 0,
+     "strict": 22
+    },
+    "false_confirmed_quotes": 0,
+    "missed_by_type": {},
+    "missing_answers": 0,
+    "model": "claude-sonnet-5-6",
+    "effort": "medium",
+    "date": "2026-12-26",
+    "usage": {
+     "input": 165314,
+     "output": 41139
+    }
+   },
+   {
+    "wrong": 100,
+    "correct": 100,
+    "wrong_confirmed": 0,
+    "plain_passed": 0,
+    "plain_stopped_correct": 0,
+    "stops": {
+     "relaxed": 0,
+     "balanced": 0,
+     "strict": 11
+    },
+    "false_confirmed_quotes": 0,
+    "missed_by_type": {},
+    "missing_answers": 0,
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "date": "2026-12-26",
+    "usage": {
+     "input": 164306,
+     "output": 53207
+    }
+   }
+  ]
  },
  "criteria": {
   "C1": {
@@ -192,9 +238,14 @@
    ]
   },
   "C5": {
+   "pass": false,
+   "value": "0 errors pass with the skill, 0 with a simple request",
+   "threshold": "at most half of the errors that pass when the same model is simply asked to check (first test, one page)"
+  },
+  "C6": {
    "pass": null,
    "value": "not measured yet: needs a recorded run with a real model",
-   "threshold": "at most half of the errors that pass when the same model is simply asked to check"
+   "threshold": "at most half of the errors that pass when the same model, with the same reading tools, is simply asked to check (second test, documentation set)"
   }
  }
 }

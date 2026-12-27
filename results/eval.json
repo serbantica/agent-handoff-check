@@ -1,6 +1,6 @@
 {
  "case": "agent-handoff-check",
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "stage": "runnable",
  "inputs": {
   "claims": 200,
@@ -19,7 +19,11 @@
      "balanced": 0,
      "strict": 22
     },
-    "false_confirmed_quotes": 0,
+    "wrong_through": {
+     "relaxed": 0,
+     "balanced": 0,
+     "strict": 0
+    },
     "missed_by_type": {},
     "missing_answers": 0,
     "model": "claude-sonnet-5-6",
@@ -41,7 +45,11 @@
      "balanced": 0,
      "strict": 11
     },
-    "false_confirmed_quotes": 0,
+    "wrong_through": {
+     "relaxed": 5,
+     "balanced": 5,
+     "strict": 0
+    },
     "missed_by_type": {},
     "missing_answers": 0,
     "model": "claude-haiku-5-5",

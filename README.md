@@ -7,6 +7,12 @@ solution:
   need: "Agent handoff: is the data checked?"
   does: "Compares each claim an agent hands over with its full source, and stops the flow at the level you choose."
   agents: "An installable skill. In the test with real models it found no more errors than a simple request to check; it adds the proof and the stop."
+embed:
+  title: "How strict should the check be? An animation of what each level lets through and stops"
+  url: "https://serbantica.github.io/agent-handoff-check/?embed"
+actions:
+  - label: "Download the skill"
+    url: "https://serbantica.github.io/agent-handoff-check/check-agent-data.zip"
 declared_stage: concept
 repo: "https://github.com/serbantica/agent-handoff-check"
 intent_owner: "Serban (demo); the technical owner of the flow at a real client"
@@ -33,7 +39,7 @@ A check between the two steps. Tools that test whether an AI answer is supported
 
 1. **Each claim is compared with the full source.** It gets a verdict: confirmed, partly right, not found, contradicted, or not verifiable when the source could not be read in full.
 2. **A "confirmed" needs proof.** It quotes the passage it relies on, and a script checks that the passage is really in the source.
-3. **You choose when it stops.** A relaxed system stops only on contradictions, a strict one on anything not confirmed. What passes without confirmation keeps its mark. [Move the slider](https://serbantica.github.io/agent-handoff-check/) to see what each level lets through, and what it stops for nothing.
+3. **You choose when it stops.** A relaxed system stops only on contradictions, a strict one on anything not confirmed. What passes without confirmation keeps its mark. [The slider](https://serbantica.github.io/agent-handoff-check/) shows what each level lets through, and what it stops for nothing.
 
 It checks that the data matches the source, not that the source is right.
 

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if (location.search === "?embed") document.documentElement.className = "embed";</script>
 <title>How strict should the check be?</title>
 <meta name="description" content="Move the slider: a stricter check stops more errors, and more correct data.">
 <style>
@@ -36,6 +37,27 @@
   td, th { text-align:left; vertical-align:top; padding:7px 6px 7px 0; border-bottom:1px solid var(--line); }
   .v { font-weight:600; white-space:nowrap; } .v.pass { color:var(--pass); } .v.fail { color:var(--fail); } .v.open { color:var(--muted); }
   tr.moves td:first-child { box-shadow:inset 3px 0 var(--ink); padding-left:8px; } td:first-child, th:first-child { padding-left:8px; font-weight:600; }
+  /* Inside the case page: only the animation, one card, no page text. */
+  .embed body { background:#fff; }
+  .embed main { display:flex; flex-direction:column; max-width:none; padding:0; }
+  .embed main > :not(.stage) { display:none; }
+  .embed .card { border:0; border-radius:0; padding:0; margin:0 0 10px; }
+  .embed .models { order:2; margin:12px 0 0; }
+  .embed .controls, .embed .field { display:contents; }
+  .embed .controls > .row { order:0; margin-bottom:10px; align-items:center; }
+  .embed .numbers { order:1; }
+  .embed .numbers strong { font-size:28px; }
+  .embed #field { order:2; }
+  .embed .models { order:3; }
+  .embed #rule { display:none; }
+  .embed .more { display:block; order:4; margin:10px 0 0; }
+  .embed .ask { display:block; order:-1; margin:0 0 4px; font-weight:600; }
+  .more, .ask { display:none; }
+  @media (min-width:600px) {
+    .embed main { display:grid; grid-template-columns:1fr 1.15fr; column-gap:28px; align-content:start; grid-template-rows:auto auto auto auto 1fr; }
+    .embed main > *, .embed .controls > * { grid-column:1; }
+    .embed #field { grid-column:2; grid-row:1 / span 5; }
+  }
   @media (prefers-reduced-motion:reduce) { .dot { transition:none; } }
 </style>
 </head>
@@ -45,7 +67,9 @@
   <h1>How strict should the check be?</h1>
   <p class="lead">One AI step hands 200 claims to the next: 100 correct, 100 wrong. The stricter the check, the fewer errors get through, and the more correct data it stops for nothing.</p>
 
-  <div class="card">
+  <p class="ask stage">How strict should the check be?</p>
+
+  <div class="card controls stage">
     <div class="models" id="models" role="group" aria-label="Model that checks the claims"></div>
     <div class="row">
       <div class="slide">
@@ -57,14 +81,16 @@
     <p id="rule"></p>
   </div>
 
-  <div class="card numbers">
+  <div class="card numbers stage">
     <div style="border-color:var(--bad)"><strong id="through"></strong>wrong claims get through, each marked “partly right”</div>
     <div style="border-color:var(--ok)"><strong id="stopped"></strong>correct claims stopped for nothing</div>
   </div>
 
-  <div class="card">
+  <div class="card field stage">
     <svg id="field" viewBox="0 0 340 312" role="img" aria-labelledby="fieldText"><title id="fieldText"></title></svg>
   </div>
+
+  <p class="note more stage">200 recorded claims, 100 correct and 100 wrong. <a href="./" target="_top">Examples and criteria</a></p>
 
   <div class="card" id="example"></div>
 

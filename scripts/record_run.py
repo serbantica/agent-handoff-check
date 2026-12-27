@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The paid part of the first test (one page, the first version of the skill, kept in data/first-test): the same model checks every brief twice, once with a plain request and once with the skill.
+"""The paid part of the first test (one page, the first version of the skill): the same model checks every brief twice, once with a plain request and once with the skill.
 One Message Batch (half price). Writes runs/first-test/<model>.json. CI and the site build never call a model.
 
   record_run.py --model claude-sonnet-5-6 [--dry-run]
@@ -34,7 +34,7 @@ FORMATS = {
 
 
 def prompts():
-    skill = (ROOT / "data/first-test/SKILL.md").read_text(encoding="utf-8")
+    skill = (ROOT / "skills/check-agent-data/SKILL.md").read_text(encoding="utf-8")
     out = {}
     for b in json.loads((ROOT / "data/briefs.json").read_text(encoding="utf-8")):
         source = (ROOT / f"data/sources/{b['source']}.md").read_text(encoding="utf-8")

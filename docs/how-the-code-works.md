@@ -42,7 +42,7 @@ For a "confirmed", the model has to copy the passage that proves it. The script 
 Numbers are where a handoff does the most damage. The script takes every number in the claim and removes the ones found in the quote:
 
 ```python
-        missing = numbers(c.get("claim", "")) - numbers(quoted)
+        missing = numbers(c.get("claim", "")) - numbers(c["quote"])
         if v == "confirmed" and missing:
             return "partly", ["numbers not in the quote: " + ", ".join(sorted(missing))]
 ```
@@ -82,4 +82,4 @@ The agent claims "Up to 5,000 requests an hour", marks it "confirmed" and quotes
 
 [`eval.py`](../eval.py) tries to fool the script on every change: 300 invented quotes, and 20 sources that were cut off, unreachable, behind a login or replaced by a summary. The results are on the case page.
 
-When there is more than one page, the script also asks for proof that all of them were searched. That part is new and has not been measured with a real model.
+A second version, in [`experimental/check-agent-docs`](../experimental/check-agent-docs), works on many pages: its script also asks for proof that all of them were searched. It has not been measured with a real model.

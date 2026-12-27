@@ -113,17 +113,17 @@ def model_run(path, fingerprint, scorer):
 
 def score_docs(rec):
     """The second test. A missing answer counts against the skill, whichever side it is missing from."""
-    n = {"wrong": 0, "correct": 0, "wrong_confirmed": 0, "plain_passed": 0, "plain_stopped_correct": 0, "stops": {k: 0 for k in check.STOPS}, "missed_by_tier": {}, "plain_passed_by_tier": {}, "missing_answers": 0}
+    n = {"wrong": 0, "correct": 0, "wrong_confirmed": 0, "plain_passed": 0, "plain_stopped_correct": 0, "stops": {k: 0 for k in record_docs_run.check.STOPS}, "missed_by_tier": {}, "plain_passed_by_tier": {}, "missing_answers": 0}
     with tempfile.TemporaryDirectory() as d:
-        check.save_folder(record_docs_run.DOCS, d)
-        src = check.load_sources(d)
+        record_docs_run.check.save_folder(record_docs_run.DOCS, d)
+        src = record_docs_run.check.load_sources(d)
     for b in record_docs_run.briefs():
         plain, skill = (rec["answers"].get(f"{b['id']}-{arm}", {}) for arm in ("plain", "skill"))
         ok, said = ({a["id"]: a for a in r.get("claims", [])} for r in (plain, skill))
         for i, c in enumerate(b["claims"], 1):
             truth, tier = c["key"].split("-")[1], str(c["tier"])
             n["missing_answers"] += (i not in ok) + (i not in said)
-            v = check.judge_claim({**said[i], "claim": c["claim"]}, src, skill["searches"])[0] if i in said else ("confirmed" if truth == "wrong" else "contradicted")
+            v = record_docs_run.check.judge_claim({**said[i], "claim": c["claim"]}, src, skill["searches"])[0] if i in said else ("confirmed" if truth == "wrong" else "contradicted")
             n[truth] += 1
             if truth == "wrong":
                 for hit, total, tiers in ((v == "confirmed", "wrong_confirmed", "missed_by_tier"), (ok.get(i, {}).get("correct", False), "plain_passed", "plain_passed_by_tier")):
@@ -131,37 +131,49 @@ def score_docs(rec):
                     n[tiers][tier] = n[tiers].get(tier, 0) + hit
             else:
                 n["plain_stopped_correct"] += not ok.get(i, {}).get("correct", False)
-                for level, stops in check.STOPS.items():
+                for level, stops in record_docs_run.check.STOPS.items():
                     n["stops"][level] += v in stops
     return {**n, **{k: rec[k] for k in ("model", "effort", "date", "usage", "usd")}}
 
 
-def score(rec):
-    types = {p["id"]: p["type"] for p in build_set.pairs()}
-    n = {"wrong": 0, "correct": 0, "wrong_confirmed": 0, "plain_passed": 0, "plain_stopped_correct": 0, "stops": {k: 0 for k in check.STOPS}, "false_confirmed_quotes": 0, "missed_by_type": {}, "missing_answers": 0}
+def first_rows(rec):
+    """The first test, claim by claim: (claim, is it wrong, verdict after the script, reasons and what is missing, plain answer)."""
     with tempfile.TemporaryDirectory() as d:
         for name in build_set.SOURCES.values():
             check.save(str(ROOT / f"data/sources/{name}.md"), d)
         src = check.load_sources(d)
-        for b in json.loads((ROOT / "data/briefs.json").read_text(encoding="utf-8")):
-            key = str(ROOT / f"data/sources/{b['source']}.md")
-            plain, skill = ({a["id"]: a for a in rec["answers"].get(f"{b['id']}-{arm}", [])} for arm in ("plain", "skill"))
-            for i, c in enumerate(b["claims"], 1):
-                pid, truth = c["key"].split("-")
-                n["missing_answers"] += (i not in plain) + (i not in skill)
-                # A missing answer counts against the skill: a wrong claim as confirmed, a correct one as stopped.
-                v = check.judge_claim({**skill[i], "claim": c["claim"], "source": key, "source2": key}, {key: src[key]})[0] if i in skill else ("confirmed" if truth == "wrong" else "contradicted")
-                ok = plain.get(i, {}).get("correct", False)
-                n[truth] += 1
-                if truth == "wrong":
-                    n["plain_passed"] += ok
-                    n["wrong_confirmed"] += v == "confirmed"
-                    if v == "confirmed":
-                        n["missed_by_type"][types[int(pid)]] = n["missed_by_type"].get(types[int(pid)], 0) + 1
-                else:
-                    n["plain_stopped_correct"] += not ok
-                    for level, stops in check.STOPS.items():
-                        n["stops"][level] += v in stops
+    for b in json.loads((ROOT / "data/briefs.json").read_text(encoding="utf-8")):
+        key = str(ROOT / f"data/sources/{b['source']}.md")
+        plain, skill = ({a["id"]: a for a in rec["answers"].get(f"{b['id']}-{arm}", [])} for arm in ("plain", "skill"))
+        for i, c in enumerate(b["claims"], 1):
+            wrong = c["key"].endswith("wrong")
+            # A missing answer counts against the skill: a wrong claim as confirmed, a correct one as stopped.
+            v, why = ("confirmed" if wrong else "contradicted"), []
+            if i in skill:
+                v, why = check.judge_claim({**skill[i], "claim": c["claim"], "source": key}, {key: src[key]})
+            yield {"key": c["key"], "claim": c["claim"], "wrong": wrong, "verdict": v, "why": "; ".join(why) or skill.get(i, {}).get("missing", ""),
+                   "plain_ok": plain.get(i, {}).get("correct", False), "missing_answers": (i not in plain) + (i not in skill)}
+
+
+def score(rec):
+    types = {p["id"]: p["type"] for p in build_set.pairs()}
+    n = {"wrong": 0, "correct": 0, "wrong_confirmed": 0, "plain_passed": 0, "plain_stopped_correct": 0, "stops": {k: 0 for k in check.STOPS}, "wrong_through": {k: 0 for k in check.STOPS}, "missed_by_type": {}, "missing_answers": 0}
+    for r in first_rows(rec):
+        n["missing_answers"] += r["missing_answers"]
+        n["wrong" if r["wrong"] else "correct"] += 1
+        if r["wrong"]:
+            n["plain_passed"] += r["plain_ok"]
+            n["wrong_confirmed"] += r["verdict"] == "confirmed"
+            if r["verdict"] == "confirmed":
+                t = types[int(r["key"].split("-")[0])]
+                n["missed_by_type"][t] = n["missed_by_type"].get(t, 0) + 1
+        else:
+            n["plain_stopped_correct"] += not r["plain_ok"]
+        for level, stops in check.STOPS.items():
+            if r["wrong"]:
+                n["wrong_through"][level] += r["verdict"] not in stops
+            else:
+                n["stops"][level] += r["verdict"] in stops
     return {**n, "model": rec["model"], "effort": rec["effort"], "date": rec["date"], "usage": rec["usage"]}
 
 

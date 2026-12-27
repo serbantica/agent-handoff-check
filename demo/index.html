@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How strict should the check be?</title>
+<meta name="description" content="Move the slider: a stricter check stops more errors, and more correct data.">
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#e3e7ee; --bg:#fbfcfe; --ok:#1384c2; --bad:#d1495b; --pass:#1f7a45; --fail:#b8322a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:560px; margin:0 auto; padding:16px; }
+  nav, .note { font-size:14px; color:var(--muted); }
+  a { color:#0f6ea3; }
+  h1 { font-size:26px; line-height:1.2; margin:12px 0 6px; }
+  h2 { font-size:19px; margin:28px 0 8px; }
+  .lead { margin:0 0 14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+  button { font:inherit; font-size:15px; min-height:44px; padding:6px 12px; border-radius:8px; border:1px solid #b9c1ce; background:#fff; color:var(--ink); cursor:pointer; }
+  .models { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+  .models button[aria-pressed=true] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); font-weight:600; }
+  .row { display:flex; gap:12px; align-items:flex-start; }
+  .slide { flex:1; }
+  input[type=range] { width:100%; margin:0; height:32px; accent-color:var(--ink); }
+  .ticks { display:flex; justify-content:space-between; font-size:14px; color:var(--muted); }
+  .ticks b { color:var(--ink); }
+  #rule { margin:8px 0 0; font-size:14px; min-height:42px; }
+  svg { width:100%; height:auto; display:block; }
+  .dot { transition:transform .7s ease-in-out; }
+  .numbers { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .numbers div { border-top:3px solid; padding-top:6px; font-size:14px; line-height:1.35; }
+  .numbers strong { display:block; font-size:34px; line-height:1.1; font-variant-numeric:tabular-nums; }
+  #example { min-height:190px; }
+  #example p { margin:0 0 6px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td, th { text-align:left; vertical-align:top; padding:7px 6px 7px 0; border-bottom:1px solid var(--line); }
+  .v { font-weight:600; white-space:nowrap; } .v.pass { color:var(--pass); } .v.fail { color:var(--fail); } .v.open { color:var(--muted); }
+  tr.moves td:first-child { box-shadow:inset 3px 0 var(--ink); padding-left:8px; } td:first-child, th:first-child { padding-left:8px; font-weight:600; }
+  @media (prefers-reduced-motion:reduce) { .dot { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="https://serbantica.github.io/">Home</a> · <a href="https://serbantica.github.io/cases/agent-handoff-check/">The case: is the data checked?</a></nav>
+  <h1>How strict should the check be?</h1>
+  <p class="lead">One AI step hands 200 claims to the next: 100 correct, 100 wrong. The stricter the check, the fewer errors get through, and the more correct data it stops for nothing.</p>
+
+  <div class="card">
+    <div class="models" id="models" role="group" aria-label="Model that checks the claims"></div>
+    <div class="row">
+      <div class="slide">
+        <input id="level" type="range" min="0" max="2" step="1" value="0" aria-label="How strict">
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+      </div>
+      <button id="play" type="button">Pause</button>
+    </div>
+    <p id="rule"></p>
+  </div>
+
+  <div class="card numbers">
+    <div style="border-color:var(--bad)"><strong id="through"></strong>wrong claims get through, each marked “partly right”</div>
+    <div style="border-color:var(--ok)"><strong id="stopped"></strong>correct claims stopped for nothing</div>
+  </div>
+
+  <div class="card">
+    <svg id="field" viewBox="0 0 340 312" role="img" aria-labelledby="fieldText"><title id="fieldText"></title></svg>
+  </div>
+
+  <div class="card" id="example"></div>
+
+  <h2>What the level changes in the criteria</h2>
+  <div class="card">
+    <table><thead><tr><th>ID</th><th>Measured at this level</th><th>Limit</th><th></th></tr></thead><tbody id="criteria"></tbody></table>
+    <p class="note" id="criteriaNote"></p>
+  </div>
+
+  <h2>Take the skill</h2>
+  <div class="card">
+    <p style="margin-top:0">It did not find more errors than simply asking the same model to check. What it adds is the proof and the stop: a quote for every “confirmed”, which a script looks up in the source, and a pass or stop that a program can act on.</p>
+    <p><a href="check-agent-data.zip" download>Download check-agent-data.zip</a></p>
+    <p class="note">Unzip it into your agent's skills folder: <code>~/.claude/skills/</code> for Claude Code, <code>~/.agents/skills/</code> for Codex. It needs Python 3. Without other instructions it uses strict; ask for the level you want.</p>
+  </div>
+
+  <p class="note">These are recorded results, not a live check: each model judged the same 200 claims about public GitHub and Kubernetes documentation, one page at a time. The errors were planted by the author. The slider has three positions because the skill has three levels. Relaxed and balanced look the same here, because no claim came out as “not found”, the only verdict that separates them. <a href="https://github.com/serbantica/agent-handoff-check">Code and records</a></p>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const NS = "http://www.w3.org/2000/svg";
+const svg = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; };
+const LEVELS = ["relaxed", "balanced", "strict"];
+const RULES = {
+  relaxed: "Stops only what the source contradicts.",
+  balanced: "Stops what the source contradicts or does not mention.",
+  strict: "Stops everything that is not fully confirmed.",
+};
+const WORDS = { partly: "partly right", not_verifiable: "not verifiable", not_found: "not found", contradicted: "contradicted", confirmed: "confirmed" };
+const DROP = 160; // from the upper box to the lower one
+let data, model = 0, level = 0, timer = null, dots = [];
+
+const stops = (c) => data.stops[LEVELS[level]].includes(c.verdict);
+
+function build() {
+  const f = $("field");
+  [["Goes on to the next step", 0], ["Stops, for a person to look at", DROP]].forEach(([text, y]) => {
+    f.append(svg("rect", { x: 1, y: y + 1, width: 338, height: 148, rx: 8, fill: y ? "#f4f1ec" : "#eef5fa" }));
+    f.append(svg("text", { x: 10, y: y + 18, "font-size": 12, "font-weight": 600, fill: "#1d2433" }, text));
+  });
+  f.append(svg("text", { x: 10, y: 34, "font-size": 11, fill: "#0f6ea3" }, "● correct"), svg("text", { x: 178, y: 34, "font-size": 11, fill: "#b8322a" }, "◆ wrong"), svg("text", { x: 236, y: 34, "font-size": 11, fill: "#5b6475" }, "hollow: marked"));
+  // One mark per claim. Each keeps its place, so a gap above is a claim that stopped.
+  for (let i = 0; i < 200; i++) {
+    const wrong = i >= 100, k = i % 100, x = (wrong ? 178 : 10) + (k % 10) * 15.6 + 5, y = 45 + Math.floor(k / 10) * 10.5;
+    const g = svg("g", { class: "dot" });
+    g.append(wrong ? svg("path", { d: `M${x} ${y - 4.6}l4.6 4.6l-4.6 4.6l-4.6 -4.6z` }) : svg("circle", { cx: x, cy: y, r: 3.8 }));
+    f.append(g);
+    dots.push(g);
+  }
+  data.models.forEach((m, i) => {
+    const b = el("button", m.name);
+    b.type = "button";
+    b.onclick = () => { pause(); model = i; show(); };
+    $("models").append(b);
+  });
+}
+
+function show() {
+  const m = data.models[model], name = LEVELS[level];
+  const sort = (wrong) => m.claims.filter((c) => c.wrong === wrong).sort((a, b) => (a.verdict === "partly") - (b.verdict === "partly") || a.verdict.localeCompare(b.verdict));
+  const ordered = [...sort(false), ...sort(true)];
+  ordered.forEach((c, i) => {
+    const colour = c.wrong ? "#d1495b" : "#1384c2", marked = c.verdict === "partly" || c.verdict === "not_verifiable";
+    dots[i].style.transform = `translateY(${stops(c) ? DROP : 0}px)`;
+    const s = dots[i].firstChild;
+    s.setAttribute("fill", marked ? "#fff" : colour);
+    s.setAttribute("stroke", colour);
+    s.setAttribute("stroke-width", marked ? 1.8 : 0);
+  });
+  const through = ordered.filter((c) => c.wrong && !stops(c)), stopped = ordered.filter((c) => !c.wrong && stops(c));
+  $("through").textContent = through.length;
+  $("stopped").textContent = stopped.length;
+  $("fieldText").textContent = `${name}: ${through.length} of 100 wrong claims go on, ${stopped.length} of 100 correct claims stop.`;
+  $("level").value = level;
+  $("level").setAttribute("aria-valuetext", name);
+  $("ticks").replaceChildren(...LEVELS.map((l, i) => el(i === level ? "b" : "span", l[0].toUpperCase() + l.slice(1))));
+  $("rule").textContent = RULES[name];
+  [...$("models").children].forEach((b, i) => b.setAttribute("aria-pressed", i === model));
+
+  const pick = stopped.find((c) => c.verdict === "partly" && c.why.length < 130) || through.find((c) => c.why && c.why.length < 170) || null;
+  const box = $("example");
+  if (pick) {
+    const title = el("p"), claim = el("p", `“${pick.claim}”`), why = el("p", null, "note");
+    title.append(el("b", pick.wrong ? "A wrong claim that gets through" : "A correct claim that stops"));
+    why.textContent = `Verdict: ${WORDS[pick.verdict]}. What the check noted: ${pick.why}`;
+    box.replaceChildren(title, claim, why);
+  } else {
+    const title = el("p");
+    title.append(el("b", "Nothing goes wrong here"));
+    box.replaceChildren(title, el("p", "With this model, every wrong claim was contradicted by its source, so even this level stops them all, and no correct claim is stopped."));
+  }
+
+  const c1 = ordered.filter((c) => c.wrong && c.verdict === "confirmed").length;
+  const limit = { relaxed: null, balanced: 1, strict: 5 }[name];
+  const rows = [
+    ["C1", `${c1} of 100 wrong claims “confirmed”`, "2", c1 <= 2, false],
+    ["C2", `${stopped.length} of 100 correct claims stopped`, limit ?? "none set", limit == null ? null : stopped.length <= limit, true],
+    ["C3", "0 of 300 invented quotes accepted", "0", data.criteria.C3.pass, false],
+    ["C4", "20 of 20 half-read sources caught", "20", data.criteria.C4.pass, false],
+  ];
+  $("criteria").replaceChildren(...rows.map(([id, value, lim, ok, moves]) => {
+    const tr = el("tr", null, moves ? "moves" : "");
+    tr.append(el("td", id), el("td", value), el("td", String(lim)), el("td", ok == null ? "–" : ok ? "✓ pass" : "✗ fail", "v " + (ok == null ? "open" : ok ? "pass" : "fail")));
+    return tr;
+  }));
+  $("criteriaNote").textContent = "Only C2 moves with the slider. C1, C3 and C4 are about whether a “confirmed” can be trusted, and no level may change that. " +
+    (m.counts ? "This is the model that counts for the case." : "This model is shown for comparison; the case counts the larger one.");
+}
+
+function pause() { clearInterval(timer); timer = null; $("play").textContent = "Play"; }
+function play() {
+  $("play").textContent = "Pause";
+  timer = setInterval(() => {
+    level = (level + 1) % 3;
+    if (!level) model = (model + 1) % data.models.length;
+    show();
+  }, 3500);
+}
+
+fetch("data.json").then((r) => r.json()).then((d) => {
+  data = d;
+  build();
+  show();
+  $("level").oninput = (e) => { pause(); level = Number(e.target.value); show(); };
+  $("play").onclick = () => (timer ? pause() : play());
+  matchMedia("(prefers-reduced-motion: reduce)").matches ? pause() : play();
+}).catch(() => { $("rule").textContent = "The recorded results could not be loaded."; });
+</script>
+</body>
+</html>

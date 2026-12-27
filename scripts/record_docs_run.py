@@ -9,16 +9,18 @@ import argparse
 import concurrent.futures
 import datetime as dt
 import hashlib
+import importlib.util
 import json
 import pathlib
 import random
 import re
-import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).parent.parent
-sys.path.insert(0, str(ROOT / "skills/check-agent-data/scripts"))
-import check  # noqa: E402
+NEW = ROOT / "experimental/check-agent-docs"
+spec = importlib.util.spec_from_file_location("check_docs", NEW / "scripts/check.py")
+check = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(check)
 
 DOCS = ROOT / "data/docs"
 PAGE_CHARS = 6000
@@ -88,7 +90,7 @@ def briefs(size=10, seed=5):
 
 
 def prompts():
-    skill, pages = (ROOT / "skills/check-agent-data/SKILL.md").read_text(encoding="utf-8"), len(list(DOCS.rglob("*.md")))
+    skill, pages = (NEW / "SKILL.md").read_text(encoding="utf-8"), len(list(DOCS.rglob("*.md")))
     out = {}
     for b in briefs():
         claims = "\n".join(f"{i}. {c['claim']}" for i, c in enumerate(b["claims"], 1))
@@ -99,7 +101,7 @@ def prompts():
 
 def fingerprint():
     docs = hashlib.sha256(b"".join(f.read_bytes() for f in sorted(DOCS.rglob("*.md")))).hexdigest()
-    script = (ROOT / "skills/check-agent-data/scripts/check.py").read_text(encoding="utf-8")
+    script = (NEW / "scripts/check.py").read_text(encoding="utf-8")
     return hashlib.sha256(json.dumps([[list(k), v] for k, v in prompts().items()] + [TOOLS, docs, script, PAGE_CHARS]).encode()).hexdigest()
 
 

@@ -6,7 +6,7 @@ sector: "Software development"
 solution:
   need: "Agent handoff: is the data checked?"
   does: "Compares each claim an agent hands over with its full source, and stops the flow at the level you choose."
-  agents: "An installable skill; the script around it runs, in the test with real models it did no better than a simple request to check."
+  agents: "An installable skill. In the test with real models it found no more errors than a simple request to check; it adds the proof and the stop."
 declared_stage: concept
 repo: "https://github.com/serbantica/agent-handoff-check"
 intent_owner: "Serban (demo); the technical owner of the flow at a real client"
@@ -33,7 +33,7 @@ A check between the two steps. Tools that test whether an AI answer is supported
 
 1. **Each claim is compared with the full source.** It gets a verdict: confirmed, partly right, not found, contradicted, or not verifiable when the source could not be read in full.
 2. **A "confirmed" needs proof.** It quotes the passage it relies on, and a script checks that the passage is really in the source.
-3. **You choose when it stops.** A relaxed system stops only on contradictions, a strict one on anything not confirmed. What passes without confirmation keeps its mark.
+3. **You choose when it stops.** A relaxed system stops only on contradictions, a strict one on anything not confirmed. What passes without confirmation keeps its mark. [Move the slider](https://serbantica.github.io/agent-handoff-check/) to see what each level lets through, and what it stops for nothing.
 
 It checks that the data matches the source, not that the source is right.
 
@@ -41,11 +41,13 @@ C2, C5 and C6 measure the product: how often it stops for nothing, and whether i
 
 ## Where it stands
 
-The skill did not earn its place, so it is not offered for download. Given the whole page, a simple request to check already caught all 100 wrong claims, with both models we tried. The skill caught them too, so it had nothing to add. On its strict level it also stopped 22 of 100 correct claims, because it asked for details that did not matter. On balanced it stopped none.
+The skill does not find more errors than a simple request. Given the whole page, simply asking the model to check already caught all 100 wrong claims, with both models we tried. The skill confirmed none of them either.
+
+We offer it for what a simple request does not guarantee: a quote behind every "confirmed", which a script looks up in the source, and a clear pass or stop that a program can act on. The price is the needless stop: on strict it stopped 22 of 100 correct claims, mostly over details that did not matter. On balanced it stopped none, but with a smaller model 5 of 100 wrong claims went through, marked "partly right". **[Download the skill](https://serbantica.github.io/agent-handoff-check/check-agent-data.zip)**.
 
 The checks around it work: no invented quote was accepted, and none of 20 sources that were cut off, unreachable, behind a login or replaced by a summary led to a "confirmed". They are short enough to read: [how the code works](docs/how-the-code-works.md), step by step, in plain words.
 
-That test gave the model one page, always whole. In real work an agent answers from a whole documentation site, and the exception is often on a page it never opened. The skill now searches all the pages for exceptions, and a second, harder test is ready: 277 pages and 200 new claims. We chose not to pay for the full run, so we do not know whether the new version does better.
+That test gave the model one page, always whole. In real work an agent answers from a whole documentation site, and the exception is often on a page it never opened. A second version searches all the pages for exceptions, and a harder test for it is ready: 277 pages and 200 new claims. We chose not to pay for the full run, so we do not know whether it does better. That version is not in the download.
 
 ## P — Problem: benefit and beneficiary
 
@@ -85,8 +87,8 @@ That test gave the model one page, always whole. In real work an agent answers f
 | C2 | Correct claims that stop the flow for nothing | Stops only as often as they chose | At most 5 of 100 on strict, 1 of 100 on balanced | The same recorded run | The report names the claims that stopped the flow, and why |
 | C3 | Every "confirmed" quotes a passage that is really in the source | Risk: a "confirmed" with no proof | 100% | 300 forged and 100 real quotes, on every change | The script lowers the verdict and gives the reason |
 | C4 | A source read only in part never gives "confirmed" | Risk: a verdict on half a page | 20 of 20 seeded cases | 20 broken sources, on every change | The verdict is "not verifiable", with the reason |
-| C5 | Errors that pass with the skill, against simply asking the same model to check: one page | The check is worth installing | At most half as many | The recorded run of the first test | Not applicable: decides whether the skill is published |
-| C6 | The same, on a documentation set where the exception is on another page | The check is worth installing | At most half as many | The recorded run of the second test | Not applicable: decides whether the skill is published |
+| C5 | Errors that pass with the skill, against simply asking the same model to check: one page | The check is worth installing | At most half as many | The recorded run of the first test | The result is stated next to the download |
+| C6 | The same, on a documentation set where the exception is on another page | The check is worth installing | At most half as many | The recorded run of the second test | Not applicable: the second version is not offered |
 
 **Automated judges.** The skill's verdicts are given by a model. They are scored against claims whose correct verdict is known, because the errors were planted. The owner has not checked a sample of these claims yet. Details: [docs/judge-agreement.md](docs/judge-agreement.md).
 
@@ -96,10 +98,9 @@ That test gave the model one page, always whole. In real work an agent answers f
 
 ```mermaid
 flowchart LR
-  A[Agent that reads] --> S[Save the full source: a page or a whole folder]
-  S --> F[Script: search every page for exceptions]
-  F --> M[Model: verdict and quote per claim]
-  M --> J[Script: is the quote real, is the source whole, was the claim searched for]
+  A[Agent that reads] --> S[Save the full source]
+  S --> M[Model: verdict and quote per claim]
+  M --> J[Script: is the quote real, is the source whole]
   J -->|pass, with marks| N[Next agent]
   J -->|stop| P[Person who answers for the flow]
   classDef replaceable stroke-dasharray: 5 5
@@ -110,7 +111,6 @@ flowchart LR
 |---|---|---|---|
 | Agent that reads | Finds the information and writes the claims | yes | Yours |
 | Save step | Reads the full source and says if it is complete | no | `check.py save` |
-| Search | Ranks the passages of all saved pages, and logs that the claim was searched for | no | `check.py find` |
 | Model | Gives a verdict and a quote for each claim | yes | The model of the agent that runs the skill |
 | Script | Lowers a "confirmed" without proof, applies the level | no | `check.py judge` |
 
@@ -162,7 +162,9 @@ flowchart LR
 ## O — Only if asked: technical detail
 
 - How the code works, step by step: [docs/how-the-code-works.md](docs/how-the-code-works.md)
-- How to try it, knowing that the current version has not been measured with a real model: copy [`skills/check-agent-data`](skills/check-agent-data) into the skills folder of your coding agent. It needs Python 3 and nothing else.
+- How to install: put the folder [`skills/check-agent-data`](skills/check-agent-data) ([zip](https://serbantica.github.io/agent-handoff-check/check-agent-data.zip)) into `~/.claude/skills/` for Claude Code, or `~/.agents/skills/` for Codex. It needs Python 3 and nothing else. Without other instructions it uses strict; ask for the level you want.
+- The slider page: `demo/index.html`, filled from the recorded runs by `scripts/build_demo.py`
+- Second version, for a whole documentation set, not measured: [`experimental/check-agent-docs`](experimental/check-agent-docs)
 - How to run the tests: `npm run test`, `npm run eval`
 - Evals and thresholds: `eval.py`, `results/eval.json`
 - Real-model runs: `scripts/record_docs_run.py` (second test), started by hand from the workflow "real model run"; `scripts/record_run.py` (first test)

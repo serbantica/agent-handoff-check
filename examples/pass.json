@@ -1,0 +1,4 @@
+{"claims": [
+ {"id": 1, "claim": "A CronJob has to say when it runs.", "source": "data/sources/k8s-cronjob.md", "verdict": "confirmed", "quote": "The `.spec.schedule` field is required"},
+ {"id": 2, "claim": "The concurrency policy can be left out.", "source": "data/sources/k8s-cronjob.md", "verdict": "confirmed", "quote": "The `.spec.concurrencyPolicy` field is also optional."}
+]}

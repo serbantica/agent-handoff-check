@@ -116,11 +116,11 @@ const NS = "http://www.w3.org/2000/svg";
 const svg = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text) e.textContent = text; return e; };
 const LEVELS = ["relaxed", "balanced", "strict"];
 const RULES = {
-  relaxed: "Stops only what the source contradicts.",
-  balanced: "Stops what the source contradicts or does not mention.",
+  relaxed: "Stops only what the source contradicts, or a quote that is not in it.",
+  balanced: "Stops what the source contradicts or does not mention, or a quote that is not in it.",
   strict: "Stops everything that is not fully confirmed.",
 };
-const WORDS = { partly: "partly right", not_verifiable: "not verifiable", not_found: "not found", contradicted: "contradicted", confirmed: "confirmed" };
+const WORDS = { partly: "partly right", not_verifiable: "not verifiable", not_found: "not found", contradicted: "contradicted", unproven: "unproven", confirmed: "confirmed" };
 const DROP = 160; // from the upper box to the lower one
 let data, model = 0, level = 0, timer = null, dots = [];
 

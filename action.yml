@@ -1,0 +1,33 @@
+name: "Agent handoff check"
+description: "Reads every cited source again and stops the workflow when a claim is not backed by a real quote."
+inputs:
+  verdicts:
+    description: "The verdicts.json written by the check-agent-data skill. Sources are web addresses, or files relative to the workspace."
+    required: true
+  level:
+    description: "relaxed, balanced or strict. Set here, by the person responsible for the flow, and not by the agent."
+    default: "strict"
+outputs:
+  decision:
+    description: "pass or stop"
+    value: ${{ steps.check.outputs.decision }}
+  report:
+    description: "Path of the full report (JSON)"
+    value: ${{ steps.check.outputs.report }}
+runs:
+  using: "composite"
+  steps:
+    - id: check
+      shell: bash
+      env:
+        VERDICTS: ${{ inputs.verdicts }}
+        LEVEL: ${{ inputs.level }}
+      run: |
+        report="$(mktemp "$RUNNER_TEMP/handoff-XXXXXX")"
+        echo "decision=stop" >> "$GITHUB_OUTPUT"
+        echo "report=$report" >> "$GITHUB_OUTPUT"
+        code=0
+        python3 "$GITHUB_ACTION_PATH/skills/check-agent-data/scripts/check.py" verify "$VERDICTS" --level "$LEVEL" > "$report" || code=$?
+        if [ -s "$report" ]; then python3 "$GITHUB_ACTION_PATH/scripts/action_summary.py" "$report" >> "$GITHUB_STEP_SUMMARY"; fi
+        if [ "$code" = 0 ]; then echo "decision=pass" >> "$GITHUB_OUTPUT"; fi
+        exit "$code"

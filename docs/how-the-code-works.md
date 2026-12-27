@@ -19,6 +19,8 @@ An agent often gets half a page, a login screen or a summary, and does not say s
 
 The first compares the size that the server announced with what arrived. The second knows that every complete web page ends with the same closing mark. If any reason is found, no claim from that source can be "confirmed".
 
+A PDF, a Word file or an image is refused, with the advice to convert it to text first. Searching its raw bytes would only look like reading.
+
 **What it cannot see:** a text file cut exactly between two sentences looks complete.
 
 ## 2. Is the quote really there?
@@ -28,12 +30,16 @@ For a "confirmed", the model has to copy the passage that proves it. The script 
 ```python
         q = plain(c.get("quote") or "")
         if len(q.split()) < MIN_QUOTE_WORDS:
-            return "not_verifiable", [f"no quote of at least {MIN_QUOTE_WORDS} words"]
+            return "unproven", [f"no quote of at least {MIN_QUOTE_WORDS} words"] + partial
         if q not in plain(text):
-            return "not_verifiable", ["the quote is not in the source"]
+            return "unproven", ["the quote is not in the source"] + partial
 ```
 
 `plain` removes what does not change the words: curly quotes, long dashes, bold marks, double spaces. After that, the passage is in the source or it is not. No model takes part in this step, so an invented quote cannot argue its way through. A quote needs at least four words, because "the limit" could be found on any page.
+
+`partial` holds the reasons from step 1, if there were any, so that the report shows them too.
+
+The verdict "unproven" is given only by the script. A model that says "I could not read it all" has a doubt, and you may choose to live with doubts. A quote that is not in the source is not a doubt, so it stops the flow at every level.
 
 **What it cannot see:** a real quote that does not prove the claim. Only the test with planted errors measures that.
 
@@ -43,7 +49,7 @@ Numbers are where a handoff does the most damage. The script takes every number 
 
 ```python
         missing = numbers(c.get("claim", "")) - numbers(c["quote"])
-        if v == "confirmed" and missing:
+        if missing:
             return "partly", ["numbers not in the quote: " + ", ".join(sorted(missing))]
 ```
 
@@ -55,13 +61,13 @@ You choose how strict to be. A level is only a list of the verdicts that stop th
 
 ```python
 STOPS = {  # which verdicts stop the flow, by level
-    "relaxed": {"contradicted"},
-    "balanced": {"contradicted", "not_found"},
-    "strict": {"contradicted", "not_found", "partly", "not_verifiable"},
+    "relaxed": {"unproven", "contradicted"},
+    "balanced": {"unproven", "contradicted", "not_found"},
+    "strict": {"unproven", "contradicted", "not_found", "partly", "not_verifiable"},
 }
 ```
 
-One claim on the list is enough:
+"Unproven" is on every list. One claim is enough to stop:
 
 ```python
     stop = not rows or any(r["stops"] for r in rows)
@@ -74,9 +80,15 @@ The words `not rows` matter: if no claims arrive at all, the flow stops too. An 
 The agent claims "Up to 5,000 requests an hour", marks it "confirmed" and quotes "You can make up to 500 requests per hour".
 
 1. The source was read in full, so the check goes on.
-2. If the quote is not in the source, the verdict becomes "not verifiable" and the check ends here.
+2. If the quote is not in the source, the verdict becomes "unproven" and the flow stops, on every level.
 3. If it is there, the number 5,000 is still missing from it, so the verdict becomes "partly".
 4. On strict the flow stops, and the report gives the reason: "numbers not in the quote: 5000". On balanced the claim passes, but it carries that mark.
+
+## Who runs the check
+
+If the agent runs the script, it also writes the copies of the sources that the script reads. `verify` closes that gap: it takes only the list of verdicts and reads every source again by itself. The [GitHub Action](../action.yml) uses it, so the decision is made outside the agent, at the level written in the workflow.
+
+**What it cannot see:** a claim that the agent left off the list. It also stops when a page has changed and the quote is no longer there, which is a reason to look again.
 
 ## Who tests the test
 

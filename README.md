@@ -174,7 +174,7 @@ flowchart LR
 - How to stop a workflow when the check fails: the [GitHub Action](action.yml) reads every source again by itself, so it does not rely on the agent's copies. The person responsible sets the level in the workflow. Files must be in the repository, and web pages must open without a login. The runner opens every address on the list, so on your own runners limit what they can reach.
 
   ```yaml
-  - uses: serbantica/agent-handoff-check@main   # better: a commit you have read
+  - uses: serbantica/agent-handoff-check@v0.1
     with:
       verdicts: handoff/verdicts.json
       level: strict

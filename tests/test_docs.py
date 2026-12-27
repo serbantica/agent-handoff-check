@@ -19,11 +19,11 @@ def test_the_example_does_what_the_text_says(tmp_path):
     quote = "You can make up to 500 requests per hour"
     page = tmp_path / "page.md"
     c = {"claim": "Up to 5,000 requests an hour", "source": str(page), "verdict": "confirmed", "quote": quote}
-    for body, want, why in ((quote, "partly", "numbers not in the quote: 5000"), ("Nothing about limits", "not_verifiable", "the quote is not in the source")):
+    for body, want, why in ((quote, "partly", "numbers not in the quote: 5000"), ("Nothing about limits", "unproven", "the quote is not in the source")):
         page.write_text("Some words about the service and its rules. " * 8 + body + ".\n")
         out = tmp_path / want
         check.save(str(page), out)
         src = check.load_sources(out)
         assert check.judge_claim(c, src) == (want, [why])
         assert check.judge([c], src, "strict")["decision"] == "stop"
-        assert check.judge([c], src, "balanced")["decision"] == "pass"
+        assert check.judge([c], src, "balanced")["decision"] == ("pass" if want == "partly" else "stop")

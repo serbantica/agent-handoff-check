@@ -23,3 +23,22 @@ jobs:
         run: |
           npm run -s eval | tee eval.txt
           { echo '## Criteria and stage (computed)'; echo '```'; cat eval.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: good
+        uses: ./
+        with:
+          verdicts: examples/pass.json
+      - id: invented
+        uses: ./
+        continue-on-error: true
+        with:
+          verdicts: examples/invented-quote.json
+          level: relaxed
+      - name: The good handoff passes and the invented quote stops, even on relaxed
+        env:
+          RESULTS: "${{ steps.good.outputs.decision }} ${{ steps.invented.outcome }} ${{ steps.invented.outputs.decision }}"
+        run: test "$RESULTS" = "pass failure stop"

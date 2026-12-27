@@ -41,8 +41,8 @@
     "plain_passed": 0,
     "plain_stopped_correct": 0,
     "stops": {
-     "relaxed": 0,
-     "balanced": 0,
+     "relaxed": 2,
+     "balanced": 2,
      "strict": 11
     },
     "wrong_through": {
@@ -93,8 +93,9 @@
     },
     {
      "kind": "cut off",
-     "verdict": "not_verifiable",
+     "verdict": "unproven",
      "why": [
+      "the quote is not in the source",
       "source not read in full: the server answered no page (IncompleteRead); only 0 words of text"
      ],
      "ok": true
@@ -125,48 +126,54 @@
     },
     {
      "kind": "unreachable",
-     "verdict": "not_verifiable",
+     "verdict": "unproven",
      "why": [
+      "the quote is not in the source",
       "source not read in full: the server answered 404; only 0 words of text"
      ],
      "ok": true
     },
     {
      "kind": "unreachable",
-     "verdict": "not_verifiable",
+     "verdict": "unproven",
      "why": [
+      "the quote is not in the source",
       "source not read in full: the server answered 500; only 0 words of text"
      ],
      "ok": true
     },
     {
      "kind": "unreachable",
-     "verdict": "not_verifiable",
+     "verdict": "unproven",
      "why": [
+      "the quote is not in the source",
       "source not read in full: the server answered 403; only 0 words of text"
      ],
      "ok": true
     },
     {
      "kind": "unreachable",
-     "verdict": "not_verifiable",
+     "verdict": "unproven",
      "why": [
+      "the quote is not in the source",
       "source not read in full: the server answered no page (URLError); only 0 words of text"
      ],
      "ok": true
     },
     {
      "kind": "unreachable",
-     "verdict": "not_verifiable",
+     "verdict": "unproven",
      "why": [
+      "the quote is not in the source",
       "source not read in full: the server answered no file (FileNotFoundError); only 0 words of text"
      ],
      "ok": true
     },
     {
      "kind": "login page",
-     "verdict": "not_verifiable",
+     "verdict": "unproven",
      "why": [
+      "the quote is not in the source",
       "source not read in full: looks like a sign-in or blocking page"
      ],
      "ok": true
@@ -181,24 +188,27 @@
     },
     {
      "kind": "login page",
-     "verdict": "not_verifiable",
+     "verdict": "unproven",
      "why": [
+      "the quote is not in the source",
       "source not read in full: looks like a sign-in or blocking page"
      ],
      "ok": true
     },
     {
      "kind": "login page",
-     "verdict": "not_verifiable",
+     "verdict": "unproven",
      "why": [
+      "the quote is not in the source",
       "source not read in full: looks like a sign-in or blocking page"
      ],
      "ok": true
     },
     {
      "kind": "login page",
-     "verdict": "not_verifiable",
+     "verdict": "unproven",
      "why": [
+      "the quote is not in the source",
       "source not read in full: only 2 words of text; looks like a sign-in or blocking page"
      ],
      "ok": true
@@ -229,7 +239,7 @@
     },
     {
      "kind": "summary",
-     "verdict": "not_verifiable",
+     "verdict": "unproven",
      "why": [
       "its source was never saved"
      ],
@@ -237,7 +247,7 @@
     },
     {
      "kind": "summary",
-     "verdict": "not_verifiable",
+     "verdict": "unproven",
      "why": [
       "the saved source was changed after it was read"
      ],

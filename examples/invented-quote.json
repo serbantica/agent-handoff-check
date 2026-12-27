@@ -1,0 +1,4 @@
+{"claims": [
+ {"id": 1, "claim": "A CronJob has to say when it runs.", "source": "data/sources/k8s-cronjob.md", "verdict": "confirmed", "quote": "The `.spec.schedule` field is required"},
+ {"id": 2, "claim": "Missed runs are always started later.", "source": "data/sources/k8s-cronjob.md", "verdict": "confirmed", "quote": "Every missed run is started as soon as the cluster is back."}
+]}
